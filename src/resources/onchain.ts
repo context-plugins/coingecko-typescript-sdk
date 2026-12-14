@@ -8,9 +8,15 @@ import * as s from "../core/validation/index.js";
 import { currencySchema, type Currency } from "../models/currency.js";
 import { dexesListSchema, type DexesList } from "../models/dexes-list.js";
 import { durationSchema, type Duration } from "../models/duration.js";
+import {
+  includePoolTokenInfoContractAddressSchema,
+  type IncludePoolTokenInfoContractAddress,
+} from "../models/include-pool-token-info-contract-address.js";
+import {
+  includeTokensInfoRecentUpdatedSchema,
+  type IncludeTokensInfoRecentUpdated,
+} from "../models/include-tokens-info-recent-updated.js";
 import { includeSchema, type Include } from "../models/include.js";
-import { include2Schema, type Include2 } from "../models/include2.js";
-import { include3Schema, type Include3 } from "../models/include3.js";
 import { multiPoolAddressDataSchema, type MultiPoolAddressData } from "../models/multi-pool-address-data.js";
 import { multiTokenDataSchema, type MultiTokenData } from "../models/multi-token-data.js";
 import { networksListSchema, type NetworksList } from "../models/networks-list.js";
@@ -20,8 +26,11 @@ import { poolAddressDataSchema, type PoolAddressData } from "../models/pool-addr
 import { poolSearchSchema, type PoolSearch } from "../models/pool-search.js";
 import { poolTokensInfoSchema, type PoolTokensInfo } from "../models/pool-tokens-info.js";
 import { poolSchema, type Pool } from "../models/pool.js";
+import {
+  sortTopPoolsContractAddressSchema,
+  type SortTopPoolsContractAddress,
+} from "../models/sort-top-pools-contract-address.js";
 import { sortSchema, type Sort } from "../models/sort.js";
-import { sort2Schema, type Sort2 } from "../models/sort2.js";
 import { Timeframe, timeframeSchema } from "../models/timeframe.js";
 import { tokenDataSchema, type TokenData } from "../models/token-data.js";
 import {
@@ -61,7 +70,10 @@ export class Onchain {
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
-  dexesList(request: Onchain.DexesListRequest, options?: RequestOptions): ApiPromise<DexesList, ApiError> {
+  dexesList(
+    request: Onchain.DexesListRequest = {},
+    options?: RequestOptions,
+  ): ApiPromise<DexesList, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -95,7 +107,7 @@ export class Onchain {
    * could not be obtained
    */
   latestPoolsList(
-    request: Onchain.LatestPoolsListRequest,
+    request: Onchain.LatestPoolsListRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Pool, ApiError> {
     return this.#rawClient.execute(
@@ -139,7 +151,7 @@ export class Onchain {
    * could not be obtained
    */
   latestPoolsNetwork(
-    request: Onchain.LatestPoolsNetworkRequest,
+    request: Onchain.LatestPoolsNetworkRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Pool, ApiError> {
     return this.#rawClient.execute(
@@ -183,7 +195,7 @@ export class Onchain {
    * could not be obtained
    */
   networksList(
-    request: Onchain.NetworksListRequest,
+    request: Onchain.NetworksListRequest = {},
     options?: RequestOptions,
   ): ApiPromise<NetworksList, ApiError> {
     return this.#rawClient.execute(
@@ -219,7 +231,7 @@ export class Onchain {
    * could not be obtained
    */
   onchainSimplePrice(
-    request: Onchain.OnchainSimplePriceRequest,
+    request: Onchain.OnchainSimplePriceRequest = {},
     options?: RequestOptions,
   ): ApiPromise<OnchainSimplePrice, ApiError> {
     return this.#rawClient.execute(
@@ -281,7 +293,7 @@ export class Onchain {
    * could not be obtained
    */
   poolAddress(
-    request: Onchain.PoolAddressRequest,
+    request: Onchain.PoolAddressRequest = {},
     options?: RequestOptions,
   ): ApiPromise<PoolAddressData, ApiError> {
     return this.#rawClient.execute(
@@ -333,7 +345,7 @@ export class Onchain {
    * could not be obtained
    */
   poolOhlcvContractAddress(
-    request: Onchain.PoolOhlcvContractAddressRequest,
+    request: Onchain.PoolOhlcvContractAddressRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Ohlcv, ApiError> {
     return this.#rawClient.execute(
@@ -395,7 +407,7 @@ export class Onchain {
    * could not be obtained
    */
   poolTokenInfoContractAddress(
-    request: Onchain.PoolTokenInfoContractAddressRequest,
+    request: Onchain.PoolTokenInfoContractAddressRequest = {},
     options?: RequestOptions,
   ): ApiPromise<PoolTokensInfo, ApiError> {
     return this.#rawClient.execute(
@@ -412,7 +424,11 @@ export class Onchain {
           },
         ],
         query: [
-          { name: "include", value: request.include, schema: s.optional(s.lazy(() => include2Schema)) },
+          {
+            name: "include",
+            value: request.include,
+            schema: s.optional(s.lazy(() => includePoolTokenInfoContractAddressSchema)),
+          },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -440,7 +456,7 @@ export class Onchain {
    * could not be obtained
    */
   poolTradesContractAddress(
-    request: Onchain.PoolTradesContractAddressRequest,
+    request: Onchain.PoolTradesContractAddressRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Trades, ApiError> {
     return this.#rawClient.execute(
@@ -490,7 +506,7 @@ export class Onchain {
    * could not be obtained
    */
   poolsAddresses(
-    request: Onchain.PoolsAddressesRequest,
+    request: Onchain.PoolsAddressesRequest = {},
     options?: RequestOptions,
   ): ApiPromise<MultiPoolAddressData, ApiError> {
     return this.#rawClient.execute(
@@ -542,7 +558,7 @@ export class Onchain {
    * could not be obtained
    */
   searchPools(
-    request: Onchain.SearchPoolsRequest,
+    request: Onchain.SearchPoolsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<PoolSearch, ApiError> {
     return this.#rawClient.execute(
@@ -583,7 +599,7 @@ export class Onchain {
    * could not be obtained
    */
   tokenDataContractAddress(
-    request: Onchain.TokenDataContractAddressRequest,
+    request: Onchain.TokenDataContractAddressRequest = {},
     options?: RequestOptions,
   ): ApiPromise<TokenData, ApiError> {
     return this.#rawClient.execute(
@@ -635,7 +651,7 @@ export class Onchain {
    * could not be obtained
    */
   tokenInfoContractAddress(
-    request: Onchain.TokenInfoContractAddressRequest,
+    request: Onchain.TokenInfoContractAddressRequest = {},
     options?: RequestOptions,
   ): ApiPromise<TokenInfo, ApiError> {
     return this.#rawClient.execute(
@@ -678,7 +694,7 @@ export class Onchain {
    * could not be obtained
    */
   tokensDataContractAddresses(
-    request: Onchain.TokensDataContractAddressesRequest,
+    request: Onchain.TokensDataContractAddressesRequest = {},
     options?: RequestOptions,
   ): ApiPromise<MultiTokenData, ApiError> {
     return this.#rawClient.execute(
@@ -733,7 +749,7 @@ export class Onchain {
    * could not be obtained
    */
   tokensInfoRecentUpdated(
-    request: Onchain.TokensInfoRecentUpdatedRequest,
+    request: Onchain.TokensInfoRecentUpdatedRequest = {},
     options?: RequestOptions,
   ): ApiPromise<TokenInfoRecentlyUpdated, ApiError> {
     return this.#rawClient.execute(
@@ -743,7 +759,11 @@ export class Onchain {
         auth: anyAuth(this.#auth.headerAuth, this.#auth.queryAuth),
         pathParams: [],
         query: [
-          { name: "include", value: request.include, schema: s.optional(s.lazy(() => include3Schema)) },
+          {
+            name: "include",
+            value: request.include,
+            schema: s.optional(s.lazy(() => includeTokensInfoRecentUpdatedSchema)),
+          },
           { name: "network", value: request.network, schema: s.optional(s.string()) },
         ],
         headers: [],
@@ -772,7 +792,7 @@ export class Onchain {
    * could not be obtained
    */
   topPoolsContractAddress(
-    request: Onchain.TopPoolsContractAddressRequest,
+    request: Onchain.TopPoolsContractAddressRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Pool, ApiError> {
     return this.#rawClient.execute(
@@ -796,7 +816,11 @@ export class Onchain {
             schema: s.optional(s.boolean()),
           },
           { name: "page", value: request.page, schema: s.optional(s.int()) },
-          { name: "sort", value: request.sort, schema: s.optional(s.lazy(() => sort2Schema)) },
+          {
+            name: "sort",
+            value: request.sort,
+            schema: s.optional(s.lazy(() => sortTopPoolsContractAddressSchema)),
+          },
           {
             name: "include_gt_community_data",
             value: request.includeGtCommunityData,
@@ -828,7 +852,10 @@ export class Onchain {
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
-  topPoolsDex(request: Onchain.TopPoolsDexRequest, options?: RequestOptions): ApiPromise<Pool, ApiError> {
+  topPoolsDex(
+    request: Onchain.TopPoolsDexRequest = {},
+    options?: RequestOptions,
+  ): ApiPromise<Pool, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -874,7 +901,7 @@ export class Onchain {
    * could not be obtained
    */
   topPoolsNetwork(
-    request: Onchain.TopPoolsNetworkRequest,
+    request: Onchain.TopPoolsNetworkRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Pool, ApiError> {
     return this.#rawClient.execute(
@@ -919,7 +946,7 @@ export class Onchain {
    * could not be obtained
    */
   trendingPoolsList(
-    request: Onchain.TrendingPoolsListRequest,
+    request: Onchain.TrendingPoolsListRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Pool, ApiError> {
     return this.#rawClient.execute(
@@ -964,7 +991,7 @@ export class Onchain {
    * could not be obtained
    */
   trendingPoolsNetwork(
-    request: Onchain.TrendingPoolsNetworkRequest,
+    request: Onchain.TrendingPoolsNetworkRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Pool, ApiError> {
     return this.#rawClient.execute(
@@ -1110,7 +1137,7 @@ export namespace Onchain {
     /** Pool contract address. @default "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt" */
     poolAddress?: string;
     /** Attributes to include. */
-    include?: Include2;
+    include?: IncludePoolTokenInfoContractAddress;
   };
 
   export type PoolTradesContractAddressRequest = {
@@ -1205,7 +1232,7 @@ export namespace Onchain {
 
   export type TokensInfoRecentUpdatedRequest = {
     /** Attributes for related resources to include. */
-    include?: Include3;
+    include?: IncludeTokensInfoRecentUpdated;
     /**
      * Filter tokens by provided network. *refers to
      * [`/onchain/networks`](/reference/networks-list).
@@ -1228,7 +1255,7 @@ export namespace Onchain {
     /** Page through results. Default value: 1 */
     page?: number;
     /** Sort the pools by field. Default: `h24_volume_usd_liquidity_desc` */
-    sort?: Sort2;
+    sort?: SortTopPoolsContractAddress;
     /**
      * Include GeckoTerminal community data (sentiment votes, suspicious reports). Default: `false`
      */

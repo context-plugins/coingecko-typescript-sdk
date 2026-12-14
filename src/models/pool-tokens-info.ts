@@ -1,15 +1,20 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { data12Schema, type Data12 } from "./data12.js";
-import { included3Schema, type Included3 } from "./included3.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { dataPoolTokensInfoSchema, type DataPoolTokensInfo } from "./data-pool-tokens-info.js";
+import { includedPoolTokensInfoSchema, type IncludedPoolTokensInfo } from "./included-pool-tokens-info.js";
 
 export type PoolTokensInfo = {
-  data: Data12[];
+  data: DataPoolTokensInfo[];
   /** Included pool data, present when include=pool is specified */
-  included?: Included3[];
+  included?: IncludedPoolTokensInfo[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const poolTokensInfoSchema: Schema<PoolTokensInfo> = s.object<PoolTokensInfo>({
-  data: s.array(s.lazy(() => data12Schema)),
-  included: s.optional(s.array(s.lazy(() => included3Schema))),
-});
+export const poolTokensInfoSchema: Schema<PoolTokensInfo> = s.object<PoolTokensInfo>(
+  {
+    data: s.array(s.lazy(() => dataPoolTokensInfoSchema)),
+    included: s.optional(s.array(s.lazy(() => includedPoolTokensInfoSchema))),
+  },
+  { additionalProperties: s.json() },
+);

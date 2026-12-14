@@ -8,7 +8,10 @@ import * as s from "../core/validation/index.js";
 import { entitiesListSchema, type EntitiesList } from "../models/entities-list.js";
 import { entityTypeSchema, type EntityType } from "../models/entity-type.js";
 import { Entity, entitySchema } from "../models/entity.js";
-import { order5Schema, type Order5 } from "../models/order5.js";
+import {
+  orderCompaniesPublicTreasurySchema,
+  type OrderCompaniesPublicTreasury,
+} from "../models/order-companies-public-treasury.js";
 import { publicTreasurySchema, type PublicTreasury } from "../models/unions/public-treasury.js";
 import type { Servers } from "../servers.js";
 
@@ -41,7 +44,7 @@ export class Entities {
    * could not be obtained
    */
   companiesPublicTreasury(
-    request: Entities.CompaniesPublicTreasuryRequest,
+    request: Entities.CompaniesPublicTreasuryRequest = {},
     options?: RequestOptions,
   ): ApiPromise<PublicTreasury, ApiError> {
     return this.#rawClient.execute(
@@ -56,7 +59,11 @@ export class Entities {
         query: [
           { name: "per_page", value: request.perPage, schema: s.optional(s.int()) },
           { name: "page", value: request.page, schema: s.optional(s.int()) },
-          { name: "order", value: request.order, schema: s.optional(s.lazy(() => order5Schema)) },
+          {
+            name: "order",
+            value: request.order,
+            schema: s.optional(s.lazy(() => orderCompaniesPublicTreasurySchema)),
+          },
         ],
         headers: [],
         body: { kind: "empty" },
@@ -84,7 +91,7 @@ export class Entities {
    * could not be obtained
    */
   entitiesList(
-    request: Entities.EntitiesListRequest,
+    request: Entities.EntitiesListRequest = {},
     options?: RequestOptions,
   ): ApiPromise<EntitiesList[], ApiError> {
     return this.#rawClient.execute(
@@ -125,7 +132,7 @@ export namespace Entities {
     /** Page through results. Default value: 1 */
     page?: number;
     /** Sort order for results. Default: `total_holdings_usd_desc` */
-    order?: Order5;
+    order?: OrderCompaniesPublicTreasury;
   };
 
   export type EntitiesListRequest = {

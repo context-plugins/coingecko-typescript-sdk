@@ -8,23 +8,23 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 
 ### coinsCategories
 
-- **Signature**: `coinsCategories(request: Coins.CoinsCategoriesRequest, options?: RequestOptions): ApiPromise<Category1[], ApiError>`
+- **Signature**: `coinsCategories(request?: Coins.CoinsCategoriesRequest, options?: RequestOptions): ApiPromise<CategoryCoinsCategories[], ApiError>`
 - **Wire**: `GET /coins/categories`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `Category1[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
+- **Returns**: `CategoryCoinsCategories[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `CoinGeckoError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Coins.CoinsCategoriesRequest` (1):
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `order` | `query` | `Order2` | no |
+| `order` | `query` | `OrderCoinsCategories` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Order2` | `order2Schema` | `src/models/order2.ts` |
-| `Category1` | `category1Schema` | `src/models/category1.ts` |
+| `OrderCoinsCategories` | `orderCoinsCategoriesSchema` | `src/models/order-coins-categories.ts` |
+| `CategoryCoinsCategories` | `categoryCoinsCategoriesSchema` | `src/models/category-coins-categories.ts` |
 
 ### coinsCategoriesList
 
@@ -41,7 +41,7 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 
 ### coinsContractAddress
 
-- **Signature**: `coinsContractAddress(request: Coins.CoinsContractAddressRequest, options?: RequestOptions): ApiPromise<CoinsContractAddress, ApiError>`
+- **Signature**: `coinsContractAddress(request?: Coins.CoinsContractAddressRequest, options?: RequestOptions): ApiPromise<CoinsContractAddress, ApiError>`
 - **Wire**: `GET /coins/{id}/contract/{contract_address}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -61,7 +61,7 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 
 ### coinsId
 
-- **Signature**: `coinsId(request: Coins.CoinsIdRequest, options?: RequestOptions): ApiPromise<CoinsId, ApiError>`
+- **Signature**: `coinsId(request?: Coins.CoinsIdRequest, options?: RequestOptions): ApiPromise<CoinsId, ApiError>`
 - **Wire**: `GET /coins/{id}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -89,7 +89,7 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 
 ### coinsIdHistory
 
-- **Signature**: `coinsIdHistory(request: Coins.CoinsIdHistoryRequest, options?: RequestOptions): ApiPromise<CoinsIdHistory, ApiError>`
+- **Signature**: `coinsIdHistory(request?: Coins.CoinsIdHistoryRequest, options?: RequestOptions): ApiPromise<CoinsIdHistory, ApiError>`
 - **Wire**: `GET /coins/{id}/history`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -110,7 +110,7 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 
 ### coinsIdMarketChart
 
-- **Signature**: `coinsIdMarketChart(request: Coins.CoinsIdMarketChartRequest, options?: RequestOptions): ApiPromise<CoinsMarketChart, ApiError>`
+- **Signature**: `coinsIdMarketChart(request?: Coins.CoinsIdMarketChartRequest, options?: RequestOptions): ApiPromise<CoinsMarketChart, ApiError>`
 - **Wire**: `GET /coins/{id}/market_chart`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -135,7 +135,7 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 
 ### coinsIdMarketChartRange
 
-- **Signature**: `coinsIdMarketChartRange(request: Coins.CoinsIdMarketChartRangeRequest, options?: RequestOptions): ApiPromise<CoinsMarketChart, ApiError>`
+- **Signature**: `coinsIdMarketChartRange(request?: Coins.CoinsIdMarketChartRangeRequest, options?: RequestOptions): ApiPromise<CoinsMarketChart, ApiError>`
 - **Wire**: `GET /coins/{id}/market_chart/range`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -159,7 +159,7 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 
 ### coinsIdOhlc
 
-- **Signature**: `coinsIdOhlc(request: Coins.CoinsIdOhlcRequest, options?: RequestOptions): ApiPromise<number[][], ApiError>`
+- **Signature**: `coinsIdOhlc(request?: Coins.CoinsIdOhlcRequest, options?: RequestOptions): ApiPromise<number[][], ApiError>`
 - **Wire**: `GET /coins/{id}/ohlc`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -182,7 +182,7 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 
 ### coinsIdTickers
 
-- **Signature**: `coinsIdTickers(request: Coins.CoinsIdTickersRequest, options?: RequestOptions): ApiPromise<CoinsIdTickers, ApiError>`
+- **Signature**: `coinsIdTickers(request?: Coins.CoinsIdTickersRequest, options?: RequestOptions): ApiPromise<CoinsIdTickers, ApiError>`
 - **Wire**: `GET /coins/{id}/tickers`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -197,19 +197,19 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 | `exchangeIds` | `query` | `exchange_ids` | `string` | no | — |
 | `includeExchangeLogo` | `query` | `include_exchange_logo` | `boolean` | no | — |
 | `page` | `query` | — | `number` | no | — |
-| `order` | `query` | — | `Order1` | no | — |
+| `order` | `query` | — | `OrderCoinsIdTickers` | no | — |
 | `depth` | `query` | — | `boolean` | no | — |
 | `dexPairFormat` | `query` | `dex_pair_format` | `DexPairFormat` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Order1` | `order1Schema` | `src/models/order1.ts` |
+| `OrderCoinsIdTickers` | `orderCoinsIdTickersSchema` | `src/models/order-coins-id-tickers.ts` |
 | `DexPairFormat` | `dexPairFormatSchema` | `src/models/dex-pair-format.ts` |
 | `CoinsIdTickers` | `coinsIdTickersSchema` | `src/models/coins-id-tickers.ts` |
 
 ### coinsList
 
-- **Signature**: `coinsList(request: Coins.CoinsListRequest, options?: RequestOptions): ApiPromise<CoinsList[], ApiError>`
+- **Signature**: `coinsList(request?: Coins.CoinsListRequest, options?: RequestOptions): ApiPromise<CoinsList[], ApiError>`
 - **Wire**: `GET /coins/list`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -230,7 +230,7 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 
 ### coinsMarkets
 
-- **Signature**: `coinsMarkets(request: Coins.CoinsMarketsRequest, options?: RequestOptions): ApiPromise<CoinsMarket[], ApiError>`
+- **Signature**: `coinsMarkets(request?: Coins.CoinsMarketsRequest, options?: RequestOptions): ApiPromise<CoinsMarket[], ApiError>`
 - **Wire**: `GET /coins/markets`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -266,7 +266,7 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 
 ### contractAddressMarketChart
 
-- **Signature**: `contractAddressMarketChart(request: Coins.ContractAddressMarketChartRequest, options?: RequestOptions): ApiPromise<CoinsMarketChart, ApiError>`
+- **Signature**: `contractAddressMarketChart(request?: Coins.ContractAddressMarketChartRequest, options?: RequestOptions): ApiPromise<CoinsMarketChart, ApiError>`
 - **Wire**: `GET /coins/{id}/contract/{contract_address}/market_chart`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -292,7 +292,7 @@ Accessor: `client.coins` · Source: `src/resources/coins.ts` · 13 operations ·
 
 ### contractAddressMarketChartRange
 
-- **Signature**: `contractAddressMarketChartRange(request: Coins.ContractAddressMarketChartRangeRequest, options?: RequestOptions): ApiPromise<CoinsMarketChart, ApiError>`
+- **Signature**: `contractAddressMarketChartRange(request?: Coins.ContractAddressMarketChartRangeRequest, options?: RequestOptions): ApiPromise<CoinsMarketChart, ApiError>`
 - **Wire**: `GET /coins/{id}/contract/{contract_address}/market_chart/range`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent

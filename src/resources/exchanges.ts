@@ -8,11 +8,14 @@ import * as s from "../core/validation/index.js";
 import { coinsIdTickersSchema, type CoinsIdTickers } from "../models/coins-id-tickers.js";
 import { Days, daysSchema } from "../models/days.js";
 import { dexPairFormatSchema, type DexPairFormat } from "../models/dex-pair-format.js";
+import { exchangeExchangesSchema, type ExchangeExchanges } from "../models/exchange-exchanges.js";
 import { exchangeRatesSchema, type ExchangeRates } from "../models/exchange-rates.js";
-import { exchange1Schema, type Exchange1 } from "../models/exchange1.js";
 import { exchangesIdSchema, type ExchangesId } from "../models/exchanges-id.js";
 import { exchangesListSchema, type ExchangesList } from "../models/exchanges-list.js";
-import { order3Schema, type Order3 } from "../models/order3.js";
+import {
+  orderExchangesIdTickersSchema,
+  type OrderExchangesIdTickers,
+} from "../models/order-exchanges-id-tickers.js";
 import { statusSchema, type Status } from "../models/status.js";
 import {
   exchangeVolumeChartSchema,
@@ -83,9 +86,9 @@ export class Exchanges {
    * could not be obtained
    */
   exchanges(
-    request: Exchanges.ExchangesRequest,
+    request: Exchanges.ExchangesRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<Exchange1[], ApiError> {
+  ): ApiPromise<ExchangeExchanges[], ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -100,7 +103,7 @@ export class Exchanges {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: s.array(s.lazy(() => exchange1Schema)) },
+        success: { kind: "json", schema: s.array(s.lazy(() => exchangeExchangesSchema)) },
         errorFactory: ApiError,
       },
       options,
@@ -123,7 +126,7 @@ export class Exchanges {
    * could not be obtained
    */
   exchangesId(
-    request: Exchanges.ExchangesIdRequest,
+    request: Exchanges.ExchangesIdRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ExchangesId, ApiError> {
     return this.#rawClient.execute(
@@ -165,7 +168,7 @@ export class Exchanges {
    * could not be obtained
    */
   exchangesIdTickers(
-    request: Exchanges.ExchangesIdTickersRequest,
+    request: Exchanges.ExchangesIdTickersRequest = {},
     options?: RequestOptions,
   ): ApiPromise<CoinsIdTickers, ApiError> {
     return this.#rawClient.execute(
@@ -183,7 +186,11 @@ export class Exchanges {
           },
           { name: "page", value: request.page, schema: s.optional(s.float64()) },
           { name: "depth", value: request.depth, schema: s.optional(s.boolean()) },
-          { name: "order", value: request.order, schema: s.optional(s.lazy(() => order3Schema)) },
+          {
+            name: "order",
+            value: request.order,
+            schema: s.optional(s.lazy(() => orderExchangesIdTickersSchema)),
+          },
           {
             name: "dex_pair_format",
             value: request.dexPairFormat,
@@ -217,7 +224,7 @@ export class Exchanges {
    * could not be obtained
    */
   exchangesIdVolumeChart(
-    request: Exchanges.ExchangesIdVolumeChartRequest,
+    request: Exchanges.ExchangesIdVolumeChartRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ExchangeVolumeChart[][], ApiError> {
     return this.#rawClient.execute(
@@ -253,7 +260,7 @@ export class Exchanges {
    * could not be obtained
    */
   exchangesList(
-    request: Exchanges.ExchangesListRequest,
+    request: Exchanges.ExchangesListRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ExchangesList[], ApiError> {
     return this.#rawClient.execute(
@@ -317,7 +324,7 @@ export namespace Exchanges {
      */
     depth?: boolean;
     /** Sort the order of responses. Default: `trust_score_desc` */
-    order?: Order3;
+    order?: OrderExchangesIdTickers;
     /**
      * Set to `symbol` to display DEX pair base and target as symbols. Default: `contract_address`
      */

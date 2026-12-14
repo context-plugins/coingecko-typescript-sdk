@@ -1,17 +1,22 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { category2Schema, type Category2 } from "./category2.js";
-import { coin1Schema, type Coin1 } from "./coin1.js";
-import { nft1Schema, type Nft1 } from "./nft1.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { categoryTrendingSearchSchema, type CategoryTrendingSearch } from "./category-trending-search.js";
+import { coinTrendingSearchSchema, type CoinTrendingSearch } from "./coin-trending-search.js";
+import { nftTrendingSearchSchema, type NftTrendingSearch } from "./nft-trending-search.js";
 
 export type TrendingSearch = {
-  coins: Coin1[];
-  nfts: Nft1[];
-  categories: Category2[];
+  coins: CoinTrendingSearch[];
+  nfts: NftTrendingSearch[];
+  categories: CategoryTrendingSearch[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const trendingSearchSchema: Schema<TrendingSearch> = s.object<TrendingSearch>({
-  coins: s.array(s.lazy(() => coin1Schema)),
-  nfts: s.array(s.lazy(() => nft1Schema)),
-  categories: s.array(s.lazy(() => category2Schema)),
-});
+export const trendingSearchSchema: Schema<TrendingSearch> = s.object<TrendingSearch>(
+  {
+    coins: s.array(s.lazy(() => coinTrendingSearchSchema)),
+    nfts: s.array(s.lazy(() => nftTrendingSearchSchema)),
+    categories: s.array(s.lazy(() => categoryTrendingSearchSchema)),
+  },
+  { additionalProperties: s.json() },
+);

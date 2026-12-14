@@ -21,11 +21,11 @@ Accessor: `client.exchanges` · Source: `src/resources/exchanges.ts` · 6 operat
 
 ### exchanges
 
-- **Signature**: `exchanges(request: Exchanges.ExchangesRequest, options?: RequestOptions): ApiPromise<Exchange1[], ApiError>`
+- **Signature**: `exchanges(request?: Exchanges.ExchangesRequest, options?: RequestOptions): ApiPromise<ExchangeExchanges[], ApiError>`
 - **Wire**: `GET /exchanges`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
-- **Returns**: `Exchange1[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
+- **Returns**: `ExchangeExchanges[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `CoinGeckoError` with `kind: "api"` — untyped, `payload.kind` always `"undeclared"`
 
 **Fields** — `Exchanges.ExchangesRequest` (2):
@@ -37,11 +37,11 @@ Accessor: `client.exchanges` · Source: `src/resources/exchanges.ts` · 6 operat
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Exchange1` | `exchange1Schema` | `src/models/exchange1.ts` |
+| `ExchangeExchanges` | `exchangeExchangesSchema` | `src/models/exchange-exchanges.ts` |
 
 ### exchangesId
 
-- **Signature**: `exchangesId(request: Exchanges.ExchangesIdRequest, options?: RequestOptions): ApiPromise<ExchangesId, ApiError>`
+- **Signature**: `exchangesId(request?: Exchanges.ExchangesIdRequest, options?: RequestOptions): ApiPromise<ExchangesId, ApiError>`
 - **Wire**: `GET /exchanges/{id}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -62,7 +62,7 @@ Accessor: `client.exchanges` · Source: `src/resources/exchanges.ts` · 6 operat
 
 ### exchangesIdTickers
 
-- **Signature**: `exchangesIdTickers(request: Exchanges.ExchangesIdTickersRequest, options?: RequestOptions): ApiPromise<CoinsIdTickers, ApiError>`
+- **Signature**: `exchangesIdTickers(request?: Exchanges.ExchangesIdTickersRequest, options?: RequestOptions): ApiPromise<CoinsIdTickers, ApiError>`
 - **Wire**: `GET /exchanges/{id}/tickers`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -78,18 +78,18 @@ Accessor: `client.exchanges` · Source: `src/resources/exchanges.ts` · 6 operat
 | `includeExchangeLogo` | `query` | `include_exchange_logo` | `boolean` | no | — |
 | `page` | `query` | — | `number` | no | — |
 | `depth` | `query` | — | `boolean` | no | — |
-| `order` | `query` | — | `Order3` | no | — |
+| `order` | `query` | — | `OrderExchangesIdTickers` | no | — |
 | `dexPairFormat` | `query` | `dex_pair_format` | `DexPairFormat` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Order3` | `order3Schema` | `src/models/order3.ts` |
+| `OrderExchangesIdTickers` | `orderExchangesIdTickersSchema` | `src/models/order-exchanges-id-tickers.ts` |
 | `DexPairFormat` | `dexPairFormatSchema` | `src/models/dex-pair-format.ts` |
 | `CoinsIdTickers` | `coinsIdTickersSchema` | `src/models/coins-id-tickers.ts` |
 
 ### exchangesIdVolumeChart
 
-- **Signature**: `exchangesIdVolumeChart(request: Exchanges.ExchangesIdVolumeChartRequest, options?: RequestOptions): ApiPromise<ExchangeVolumeChart[][], ApiError>`
+- **Signature**: `exchangesIdVolumeChart(request?: Exchanges.ExchangesIdVolumeChartRequest, options?: RequestOptions): ApiPromise<ExchangeVolumeChart[][], ApiError>`
 - **Wire**: `GET /exchanges/{id}/volume_chart`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -110,7 +110,7 @@ Accessor: `client.exchanges` · Source: `src/resources/exchanges.ts` · 6 operat
 
 ### exchangesList
 
-- **Signature**: `exchangesList(request: Exchanges.ExchangesListRequest, options?: RequestOptions): ApiPromise<ExchangesList[], ApiError>`
+- **Signature**: `exchangesList(request?: Exchanges.ExchangesListRequest, options?: RequestOptions): ApiPromise<ExchangesList[], ApiError>`
 - **Wire**: `GET /exchanges/list`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent

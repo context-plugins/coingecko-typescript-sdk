@@ -8,7 +8,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### dexesList
 
-- **Signature**: `dexesList(request: Onchain.DexesListRequest, options?: RequestOptions): ApiPromise<DexesList, ApiError>`
+- **Signature**: `dexesList(request?: Onchain.DexesListRequest, options?: RequestOptions): ApiPromise<DexesList, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/dexes`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -28,7 +28,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### latestPoolsList
 
-- **Signature**: `latestPoolsList(request: Onchain.LatestPoolsListRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
+- **Signature**: `latestPoolsList(request?: Onchain.LatestPoolsListRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
 - **Wire**: `GET /onchain/networks/new_pools`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -49,7 +49,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### latestPoolsNetwork
 
-- **Signature**: `latestPoolsNetwork(request: Onchain.LatestPoolsNetworkRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
+- **Signature**: `latestPoolsNetwork(request?: Onchain.LatestPoolsNetworkRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/new_pools`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -71,7 +71,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### networksList
 
-- **Signature**: `networksList(request: Onchain.NetworksListRequest, options?: RequestOptions): ApiPromise<NetworksList, ApiError>`
+- **Signature**: `networksList(request?: Onchain.NetworksListRequest, options?: RequestOptions): ApiPromise<NetworksList, ApiError>`
 - **Wire**: `GET /onchain/networks`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -90,7 +90,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### onchainSimplePrice
 
-- **Signature**: `onchainSimplePrice(request: Onchain.OnchainSimplePriceRequest, options?: RequestOptions): ApiPromise<OnchainSimplePrice, ApiError>`
+- **Signature**: `onchainSimplePrice(request?: Onchain.OnchainSimplePriceRequest, options?: RequestOptions): ApiPromise<OnchainSimplePrice, ApiError>`
 - **Wire**: `GET /onchain/simple/networks/{network}/token_price/{addresses}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -116,7 +116,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### poolAddress
 
-- **Signature**: `poolAddress(request: Onchain.PoolAddressRequest, options?: RequestOptions): ApiPromise<PoolAddressData, ApiError>`
+- **Signature**: `poolAddress(request?: Onchain.PoolAddressRequest, options?: RequestOptions): ApiPromise<PoolAddressData, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/pools/{address}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -139,7 +139,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### poolOhlcvContractAddress
 
-- **Signature**: `poolOhlcvContractAddress(request: Onchain.PoolOhlcvContractAddressRequest, options?: RequestOptions): ApiPromise<Ohlcv, ApiError>`
+- **Signature**: `poolOhlcvContractAddress(request?: Onchain.PoolOhlcvContractAddressRequest, options?: RequestOptions): ApiPromise<Ohlcv, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/pools/{pool_address}/ohlcv/{timeframe}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -168,7 +168,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### poolTokenInfoContractAddress
 
-- **Signature**: `poolTokenInfoContractAddress(request: Onchain.PoolTokenInfoContractAddressRequest, options?: RequestOptions): ApiPromise<PoolTokensInfo, ApiError>`
+- **Signature**: `poolTokenInfoContractAddress(request?: Onchain.PoolTokenInfoContractAddressRequest, options?: RequestOptions): ApiPromise<PoolTokensInfo, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/pools/{pool_address}/info`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -181,16 +181,16 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 | --- | --- | --- | --- | --- | --- |
 | `network` | `path` | — | `string` | no | `"solana"` |
 | `poolAddress` | `path` | `pool_address` | `string` | no | `"8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt"` |
-| `include` | `query` | — | `Include2` | no | — |
+| `include` | `query` | — | `IncludePoolTokenInfoContractAddress` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Include2` | `include2Schema` | `src/models/include2.ts` |
+| `IncludePoolTokenInfoContractAddress` | `includePoolTokenInfoContractAddressSchema` | `src/models/include-pool-token-info-contract-address.ts` |
 | `PoolTokensInfo` | `poolTokensInfoSchema` | `src/models/pool-tokens-info.ts` |
 
 ### poolTradesContractAddress
 
-- **Signature**: `poolTradesContractAddress(request: Onchain.PoolTradesContractAddressRequest, options?: RequestOptions): ApiPromise<Trades, ApiError>`
+- **Signature**: `poolTradesContractAddress(request?: Onchain.PoolTradesContractAddressRequest, options?: RequestOptions): ApiPromise<Trades, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/pools/{pool_address}/trades`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -212,7 +212,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### poolsAddresses
 
-- **Signature**: `poolsAddresses(request: Onchain.PoolsAddressesRequest, options?: RequestOptions): ApiPromise<MultiPoolAddressData, ApiError>`
+- **Signature**: `poolsAddresses(request?: Onchain.PoolsAddressesRequest, options?: RequestOptions): ApiPromise<MultiPoolAddressData, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/pools/multi/{addresses}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -235,7 +235,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### searchPools
 
-- **Signature**: `searchPools(request: Onchain.SearchPoolsRequest, options?: RequestOptions): ApiPromise<PoolSearch, ApiError>`
+- **Signature**: `searchPools(request?: Onchain.SearchPoolsRequest, options?: RequestOptions): ApiPromise<PoolSearch, ApiError>`
 - **Wire**: `GET /onchain/search/pools`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -257,7 +257,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### tokenDataContractAddress
 
-- **Signature**: `tokenDataContractAddress(request: Onchain.TokenDataContractAddressRequest, options?: RequestOptions): ApiPromise<TokenData, ApiError>`
+- **Signature**: `tokenDataContractAddress(request?: Onchain.TokenDataContractAddressRequest, options?: RequestOptions): ApiPromise<TokenData, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/tokens/{address}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -281,7 +281,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### tokenInfoContractAddress
 
-- **Signature**: `tokenInfoContractAddress(request: Onchain.TokenInfoContractAddressRequest, options?: RequestOptions): ApiPromise<TokenInfo, ApiError>`
+- **Signature**: `tokenInfoContractAddress(request?: Onchain.TokenInfoContractAddressRequest, options?: RequestOptions): ApiPromise<TokenInfo, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/tokens/{address}/info`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -301,7 +301,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### tokensDataContractAddresses
 
-- **Signature**: `tokensDataContractAddresses(request: Onchain.TokensDataContractAddressesRequest, options?: RequestOptions): ApiPromise<MultiTokenData, ApiError>`
+- **Signature**: `tokensDataContractAddresses(request?: Onchain.TokensDataContractAddressesRequest, options?: RequestOptions): ApiPromise<MultiTokenData, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/tokens/multi/{addresses}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -325,7 +325,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### tokensInfoRecentUpdated
 
-- **Signature**: `tokensInfoRecentUpdated(request: Onchain.TokensInfoRecentUpdatedRequest, options?: RequestOptions): ApiPromise<TokenInfoRecentlyUpdated, ApiError>`
+- **Signature**: `tokensInfoRecentUpdated(request?: Onchain.TokensInfoRecentUpdatedRequest, options?: RequestOptions): ApiPromise<TokenInfoRecentlyUpdated, ApiError>`
 - **Wire**: `GET /onchain/tokens/info_recently_updated`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -336,17 +336,17 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `include` | `query` | `Include3` | no |
+| `include` | `query` | `IncludeTokensInfoRecentUpdated` | no |
 | `network` | `query` | `string` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Include3` | `include3Schema` | `src/models/include3.ts` |
+| `IncludeTokensInfoRecentUpdated` | `includeTokensInfoRecentUpdatedSchema` | `src/models/include-tokens-info-recent-updated.ts` |
 | `TokenInfoRecentlyUpdated` | `tokenInfoRecentlyUpdatedSchema` | `src/models/token-info-recently-updated.ts` |
 
 ### topPoolsContractAddress
 
-- **Signature**: `topPoolsContractAddress(request: Onchain.TopPoolsContractAddressRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
+- **Signature**: `topPoolsContractAddress(request?: Onchain.TopPoolsContractAddressRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/tokens/{token_address}/pools`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -362,17 +362,17 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 | `include` | `query` | — | `string` | no | — |
 | `includeInactiveSource` | `query` | `include_inactive_source` | `boolean` | no | — |
 | `page` | `query` | — | `number` | no | — |
-| `sort` | `query` | — | `Sort2` | no | — |
+| `sort` | `query` | — | `SortTopPoolsContractAddress` | no | — |
 | `includeGtCommunityData` | `query` | `include_gt_community_data` | `boolean` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Sort2` | `sort2Schema` | `src/models/sort2.ts` |
+| `SortTopPoolsContractAddress` | `sortTopPoolsContractAddressSchema` | `src/models/sort-top-pools-contract-address.ts` |
 | `Pool` | `poolSchema` | `src/models/pool.ts` |
 
 ### topPoolsDex
 
-- **Signature**: `topPoolsDex(request: Onchain.TopPoolsDexRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
+- **Signature**: `topPoolsDex(request?: Onchain.TopPoolsDexRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/dexes/{dex}/pools`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -397,7 +397,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### topPoolsNetwork
 
-- **Signature**: `topPoolsNetwork(request: Onchain.TopPoolsNetworkRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
+- **Signature**: `topPoolsNetwork(request?: Onchain.TopPoolsNetworkRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/pools`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -421,7 +421,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### trendingPoolsList
 
-- **Signature**: `trendingPoolsList(request: Onchain.TrendingPoolsListRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
+- **Signature**: `trendingPoolsList(request?: Onchain.TrendingPoolsListRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
 - **Wire**: `GET /onchain/networks/trending_pools`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -444,7 +444,7 @@ Accessor: `client.onchain` · Source: `src/resources/onchain.ts` · 20 operation
 
 ### trendingPoolsNetwork
 
-- **Signature**: `trendingPoolsNetwork(request: Onchain.TrendingPoolsNetworkRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
+- **Signature**: `trendingPoolsNetwork(request?: Onchain.TrendingPoolsNetworkRequest, options?: RequestOptions): ApiPromise<Pool, ApiError>`
 - **Wire**: `GET /onchain/networks/{network}/trending_pools`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent

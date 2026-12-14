@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { ticker4Schema, type Ticker4 } from "./ticker4.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  tickerDerivativesExchangesIdSchema,
+  type TickerDerivativesExchangesId,
+} from "./ticker-derivatives-exchanges-id.js";
 
 export type DerivativesExchangesId = {
   /** Derivatives exchange name */
@@ -24,26 +27,31 @@ export type DerivativesExchangesId = {
   /** Derivatives exchange website URL */
   url: string;
   /** Derivative tickers data, available when include_tickers is specified */
-  tickers?: Ticker4[];
+  tickers?: TickerDerivativesExchangesId[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const derivativesExchangesIdSchema: Schema<DerivativesExchangesId> = s.object<DerivativesExchangesId>({
-  name: s.string(),
-  openInterestBtc: s.nullable(s.float64()),
-  tradeVolume24HBtc: s.string(),
-  numberOfPerpetualPairs: s.int(),
-  numberOfFuturesPairs: s.int(),
-  image: s.string(),
-  yearEstablished: s.nullable(s.int()),
-  country: s.nullable(s.string()),
-  description: s.string(),
-  url: s.string(),
-  tickers: s.optional(s.array(s.lazy(() => ticker4Schema))),
-  _keysMap: {
-    openInterestBtc: "open_interest_btc",
-    tradeVolume24HBtc: "trade_volume_24h_btc",
-    numberOfPerpetualPairs: "number_of_perpetual_pairs",
-    numberOfFuturesPairs: "number_of_futures_pairs",
-    yearEstablished: "year_established",
+export const derivativesExchangesIdSchema: Schema<DerivativesExchangesId> = s.object<DerivativesExchangesId>(
+  {
+    name: s.string(),
+    openInterestBtc: s.nullable(s.float64()),
+    tradeVolume24HBtc: s.string(),
+    numberOfPerpetualPairs: s.int(),
+    numberOfFuturesPairs: s.int(),
+    image: s.string(),
+    yearEstablished: s.nullable(s.int()),
+    country: s.nullable(s.string()),
+    description: s.string(),
+    url: s.string(),
+    tickers: s.optional(s.array(s.lazy(() => tickerDerivativesExchangesIdSchema))),
+    _keysMap: {
+      openInterestBtc: "open_interest_btc",
+      tradeVolume24HBtc: "trade_volume_24h_btc",
+      numberOfPerpetualPairs: "number_of_perpetual_pairs",
+      numberOfFuturesPairs: "number_of_futures_pairs",
+      yearEstablished: "year_established",
+    },
   },
-});
+  { additionalProperties: s.json() },
+);

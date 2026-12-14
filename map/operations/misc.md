@@ -8,7 +8,7 @@ Accessor: `client.misc` · Source: `src/resources/misc.ts` · 3 operations · Re
 
 ### assetPlatformsList
 
-- **Signature**: `assetPlatformsList(request: Misc.AssetPlatformsListRequest, options?: RequestOptions): ApiPromise<AssetPlatform[], ApiError>`
+- **Signature**: `assetPlatformsList(request?: Misc.AssetPlatformsListRequest, options?: RequestOptions): ApiPromise<AssetPlatform[], ApiError>`
 - **Wire**: `GET /asset_platforms`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -41,7 +41,7 @@ Accessor: `client.misc` · Source: `src/resources/misc.ts` · 3 operations · Re
 
 ### tokenLists
 
-- **Signature**: `tokenLists(request: Misc.TokenListsRequest, options?: RequestOptions): ApiPromise<TokenLists, ApiError>`
+- **Signature**: `tokenLists(request?: Misc.TokenListsRequest, options?: RequestOptions): ApiPromise<TokenLists, ApiError>`
 - **Wire**: `GET /token_lists/{asset_platform_id}/all.json`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent

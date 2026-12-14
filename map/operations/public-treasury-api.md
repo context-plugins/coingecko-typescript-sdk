@@ -8,7 +8,7 @@ Accessor: `client.publicTreasuryApi` · Source: `src/resources/public-treasury-a
 
 ### publicTreasuryEntity
 
-- **Signature**: `publicTreasuryEntity(request: PublicTreasuryApi.PublicTreasuryEntityRequest, options?: RequestOptions): ApiPromise<PublicTreasuryEntity, ApiError>`
+- **Signature**: `publicTreasuryEntity(request?: PublicTreasuryApi.PublicTreasuryEntityRequest, options?: RequestOptions): ApiPromise<PublicTreasuryEntity, ApiError>`
 - **Wire**: `GET /public_treasury/{entity_id}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -29,7 +29,7 @@ Accessor: `client.publicTreasuryApi` · Source: `src/resources/public-treasury-a
 
 ### publicTreasuryEntityChart
 
-- **Signature**: `publicTreasuryEntityChart(request: PublicTreasuryApi.PublicTreasuryEntityChartRequest, options?: RequestOptions): ApiPromise<PublicTreasuryEntityChart, ApiError>`
+- **Signature**: `publicTreasuryEntityChart(request?: PublicTreasuryApi.PublicTreasuryEntityChartRequest, options?: RequestOptions): ApiPromise<PublicTreasuryEntityChart, ApiError>`
 - **Wire**: `GET /public_treasury/{entity_id}/{coin_id}/holding_chart`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -51,7 +51,7 @@ Accessor: `client.publicTreasuryApi` · Source: `src/resources/public-treasury-a
 
 ### publicTreasuryTransactionHistory
 
-- **Signature**: `publicTreasuryTransactionHistory(request: PublicTreasuryApi.PublicTreasuryTransactionHistoryRequest, options?: RequestOptions): ApiPromise<PublicTreasuryTransactionHistory, ApiError>`
+- **Signature**: `publicTreasuryTransactionHistory(request?: PublicTreasuryApi.PublicTreasuryTransactionHistoryRequest, options?: RequestOptions): ApiPromise<PublicTreasuryTransactionHistory, ApiError>`
 - **Wire**: `GET /public_treasury/{entity_id}/transaction_history`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -65,11 +65,11 @@ Accessor: `client.publicTreasuryApi` · Source: `src/resources/public-treasury-a
 | `entityId` | `path` | `entity_id` | `string` | no | `"strategy"` |
 | `perPage` | `query` | `per_page` | `number` | no | — |
 | `page` | `query` | — | `number` | no | — |
-| `order` | `query` | — | `Order6` | no | — |
+| `order` | `query` | — | `OrderPublicTreasuryTransactionHistory` | no | — |
 | `coinIds` | `query` | `coin_ids` | `string` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Order6` | `order6Schema` | `src/models/order6.ts` |
+| `OrderPublicTreasuryTransactionHistory` | `orderPublicTreasuryTransactionHistorySchema` | `src/models/order-public-treasury-transaction-history.ts` |
 | `PublicTreasuryTransactionHistory` | `publicTreasuryTransactionHistorySchema` | `src/models/public-treasury-transaction-history.ts` |
 

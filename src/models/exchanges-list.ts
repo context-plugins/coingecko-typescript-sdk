@@ -1,14 +1,19 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type ExchangesList = {
   /** Exchange ID */
   id: string;
   /** Exchange name */
   name: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const exchangesListSchema: Schema<ExchangesList> = s.object<ExchangesList>({
-  id: s.string(),
-  name: s.string(),
-});
+export const exchangesListSchema: Schema<ExchangesList> = s.object<ExchangesList>(
+  {
+    id: s.string(),
+    name: s.string(),
+  },
+  { additionalProperties: s.json() },
+);

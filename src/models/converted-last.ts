@@ -1,15 +1,20 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 /** Converted last price */
 export type ConvertedLast = {
   btc?: number;
   eth?: number;
   usd?: number;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const convertedLastSchema: Schema<ConvertedLast> = s.object<ConvertedLast>({
-  btc: s.optional(s.float64()),
-  eth: s.optional(s.float64()),
-  usd: s.optional(s.float64()),
-});
+export const convertedLastSchema: Schema<ConvertedLast> = s.object<ConvertedLast>(
+  {
+    btc: s.optional(s.float64()),
+    eth: s.optional(s.float64()),
+    usd: s.optional(s.float64()),
+  },
+  { additionalProperties: s.json() },
+);

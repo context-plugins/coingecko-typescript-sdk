@@ -40,7 +40,7 @@ export class Misc {
    * could not be obtained
    */
   assetPlatformsList(
-    request: Misc.AssetPlatformsListRequest,
+    request: Misc.AssetPlatformsListRequest = {},
     options?: RequestOptions,
   ): ApiPromise<AssetPlatform[], ApiError> {
     return this.#rawClient.execute(
@@ -109,7 +109,10 @@ export class Misc {
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
-  tokenLists(request: Misc.TokenListsRequest, options?: RequestOptions): ApiPromise<TokenLists, ApiError> {
+  tokenLists(
+    request: Misc.TokenListsRequest = {},
+    options?: RequestOptions,
+  ): ApiPromise<TokenLists, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",

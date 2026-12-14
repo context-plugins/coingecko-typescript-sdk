@@ -1,11 +1,16 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { data31Schema, type Data31 } from "./data31.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { dataOnchainSimplePriceSchema, type DataOnchainSimplePrice } from "./data-onchain-simple-price.js";
 
 export type OnchainSimplePrice = {
-  data: Data31;
+  data: DataOnchainSimplePrice;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const onchainSimplePriceSchema: Schema<OnchainSimplePrice> = s.object<OnchainSimplePrice>({
-  data: data31Schema,
-});
+export const onchainSimplePriceSchema: Schema<OnchainSimplePrice> = s.object<OnchainSimplePrice>(
+  {
+    data: dataOnchainSimplePriceSchema,
+  },
+  { additionalProperties: s.json() },
+);

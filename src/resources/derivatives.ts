@@ -16,7 +16,10 @@ import {
 } from "../models/derivatives-exchanges-list.js";
 import { derivativesTickerSchema, type DerivativesTicker } from "../models/derivatives-ticker.js";
 import { includeTickersSchema, type IncludeTickers } from "../models/include-tickers.js";
-import { order4Schema, type Order4 } from "../models/order4.js";
+import {
+  orderDerivativesExchangesSchema,
+  type OrderDerivativesExchanges,
+} from "../models/order-derivatives-exchanges.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -49,7 +52,7 @@ export class Derivatives {
    * could not be obtained
    */
   derivativesExchanges(
-    request: Derivatives.DerivativesExchangesRequest,
+    request: Derivatives.DerivativesExchangesRequest = {},
     options?: RequestOptions,
   ): ApiPromise<DerivativesExchange[], ApiError> {
     return this.#rawClient.execute(
@@ -59,7 +62,11 @@ export class Derivatives {
         auth: anyAuth(this.#auth.headerAuth, this.#auth.queryAuth),
         pathParams: [],
         query: [
-          { name: "order", value: request.order, schema: s.optional(s.lazy(() => order4Schema)) },
+          {
+            name: "order",
+            value: request.order,
+            schema: s.optional(s.lazy(() => orderDerivativesExchangesSchema)),
+          },
           { name: "per_page", value: request.perPage, schema: s.optional(s.int()) },
           { name: "page", value: request.page, schema: s.optional(s.int()) },
         ],
@@ -90,7 +97,7 @@ export class Derivatives {
    * could not be obtained
    */
   derivativesExchangesId(
-    request: Derivatives.DerivativesExchangesIdRequest,
+    request: Derivatives.DerivativesExchangesIdRequest = {},
     options?: RequestOptions,
   ): ApiPromise<DerivativesExchangesId, ApiError> {
     return this.#rawClient.execute(
@@ -187,7 +194,7 @@ export class Derivatives {
 export namespace Derivatives {
   export type DerivativesExchangesRequest = {
     /** Sort order of responses. Default: `open_interest_btc_desc` */
-    order?: Order4;
+    order?: OrderDerivativesExchanges;
     /** Total results per page. */
     perPage?: number;
     /** Page through results. Default value: 1 */

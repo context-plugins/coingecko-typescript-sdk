@@ -39,7 +39,7 @@ export class Simple {
    * could not be obtained
    */
   simplePrice(
-    request: Simple.SimplePriceRequest,
+    request: Simple.SimplePriceRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Record<string, SimplePrice>, ApiError> {
     return this.#rawClient.execute(
@@ -133,7 +133,7 @@ export class Simple {
    * could not be obtained
    */
   simpleTokenPrice(
-    request: Simple.SimpleTokenPriceRequest,
+    request: Simple.SimpleTokenPriceRequest = {},
     options?: RequestOptions,
   ): ApiPromise<Record<string, SimplePrice>, ApiError> {
     return this.#rawClient.execute(

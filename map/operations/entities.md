@@ -8,7 +8,7 @@ Accessor: `client.entities` · Source: `src/resources/entities.ts` · 2 operatio
 
 ### companiesPublicTreasury
 
-- **Signature**: `companiesPublicTreasury(request: Entities.CompaniesPublicTreasuryRequest, options?: RequestOptions): ApiPromise<PublicTreasury, ApiError>`
+- **Signature**: `companiesPublicTreasury(request?: Entities.CompaniesPublicTreasuryRequest, options?: RequestOptions): ApiPromise<PublicTreasury, ApiError>`
 - **Wire**: `GET /{entity}/public_treasury/{coin_id}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -23,17 +23,17 @@ Accessor: `client.entities` · Source: `src/resources/entities.ts` · 2 operatio
 | `coinId` | `path` | `coin_id` | `string` | no | `"bitcoin"` |
 | `perPage` | `query` | `per_page` | `number` | no | — |
 | `page` | `query` | — | `number` | no | — |
-| `order` | `query` | — | `Order5` | no | — |
+| `order` | `query` | — | `OrderCompaniesPublicTreasury` | no | — |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Entity` | `entitySchema` | `src/models/entity.ts` |
-| `Order5` | `order5Schema` | `src/models/order5.ts` |
+| `OrderCompaniesPublicTreasury` | `orderCompaniesPublicTreasurySchema` | `src/models/order-companies-public-treasury.ts` |
 | `PublicTreasury` | `publicTreasurySchema` | `src/models/unions/public-treasury.ts` |
 
 ### entitiesList
 
-- **Signature**: `entitiesList(request: Entities.EntitiesListRequest, options?: RequestOptions): ApiPromise<EntitiesList[], ApiError>`
+- **Signature**: `entitiesList(request?: Entities.EntitiesListRequest, options?: RequestOptions): ApiPromise<EntitiesList[], ApiError>`
 - **Wire**: `GET /entities/list`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent

@@ -1,16 +1,27 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
-import { data10Schema, type Data10 } from "./data10.js";
-import { included2Schema, type Included2 } from "./included2.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  dataTokenInfoRecentlyUpdatedSchema,
+  type DataTokenInfoRecentlyUpdated,
+} from "./data-token-info-recently-updated.js";
+import {
+  includedTokenInfoRecentlyUpdatedSchema,
+  type IncludedTokenInfoRecentlyUpdated,
+} from "./included-token-info-recently-updated.js";
 
 export type TokenInfoRecentlyUpdated = {
-  data: Data10[];
+  data: DataTokenInfoRecentlyUpdated[];
   /** Included network data, present when include=network is specified */
-  included?: Included2[];
+  included?: IncludedTokenInfoRecentlyUpdated[];
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
 export const tokenInfoRecentlyUpdatedSchema: Schema<TokenInfoRecentlyUpdated> =
-  s.object<TokenInfoRecentlyUpdated>({
-    data: s.array(s.lazy(() => data10Schema)),
-    included: s.optional(s.array(s.lazy(() => included2Schema))),
-  });
+  s.object<TokenInfoRecentlyUpdated>(
+    {
+      data: s.array(s.lazy(() => dataTokenInfoRecentlyUpdatedSchema)),
+      included: s.optional(s.array(s.lazy(() => includedTokenInfoRecentlyUpdatedSchema))),
+    },
+    { additionalProperties: s.json() },
+  );

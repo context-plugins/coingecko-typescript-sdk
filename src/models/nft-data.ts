@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { athChangePercentageSchema, type AthChangePercentage } from "./ath-change-percentage.js";
 import { athDateSchema, type AthDate } from "./ath-date.js";
 import { athSchema, type Ath } from "./ath.js";
@@ -29,8 +29,8 @@ import {
   floorPrice7DPercentageChangeSchema,
   type FloorPrice7DPercentageChange,
 } from "./floor-price7-dpercentage-change.js";
-import { image5Schema, type Image5 } from "./image5.js";
-import { links2Schema, type Links2 } from "./links2.js";
+import { imageNftDataSchema, type ImageNftData } from "./image-nft-data.js";
+import { linksNftDataSchema, type LinksNftData } from "./links-nft-data.js";
 import { marketCapSchema, type MarketCap } from "./market-cap.js";
 import {
   marketCap24HPercentageChangeSchema,
@@ -56,7 +56,7 @@ export type NftData = {
   /** NFT collection symbol */
   symbol: string;
   /** NFT collection image URLs */
-  image: Image5;
+  image: ImageNftData;
   /** NFT collection banner image URL */
   bannerImage: string;
   /** NFT collection description */
@@ -98,7 +98,7 @@ export type NftData = {
   /** NFT collection one day average sale price 24 hours percentage change */
   oneDayAverageSalePrice24HPercentageChange: number;
   /** NFT collection links */
-  links: Links2;
+  links: LinksNftData;
   /** NFT collection floor price 7 days percentage change */
   floorPrice7DPercentageChange: FloorPrice7DPercentageChange;
   /** NFT collection floor price 14 days percentage change */
@@ -119,77 +119,82 @@ export type NftData = {
   athChangePercentage: AthChangePercentage;
   /** NFT collection all time highs date */
   athDate: AthDate;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const nftDataSchema: Schema<NftData> = s.object<NftData>({
-  id: s.string(),
-  webSlug: s.string(),
-  contractAddress: s.string(),
-  assetPlatformId: s.string(),
-  name: s.string(),
-  symbol: s.string(),
-  image: image5Schema,
-  bannerImage: s.string(),
-  description: s.string(),
-  nativeCurrency: s.string(),
-  nativeCurrencySymbol: s.string(),
-  marketCapRank: s.nullable(s.int()),
-  floorPrice: floorPriceSchema,
-  marketCap: marketCapSchema,
-  volume24H: volume24HSchema,
-  floorPriceInUsd24HPercentageChange: s.float64(),
-  floorPrice24HPercentageChange: floorPrice24HPercentageChangeSchema,
-  marketCap24HPercentageChange: marketCap24HPercentageChangeSchema,
-  volume24HPercentageChange: volume24HPercentageChangeSchema,
-  numberOfUniqueAddresses: s.float64(),
-  numberOfUniqueAddresses24HPercentageChange: s.float64(),
-  volumeInUsd24HPercentageChange: s.float64(),
-  totalSupply: s.float64(),
-  oneDaySales: s.nullable(s.float64()),
-  oneDaySales24HPercentageChange: s.float64(),
-  oneDayAverageSalePrice: s.nullable(s.float64()),
-  oneDayAverageSalePrice24HPercentageChange: s.float64(),
-  links: links2Schema,
-  floorPrice7DPercentageChange: floorPrice7DPercentageChangeSchema,
-  floorPrice14DPercentageChange: floorPrice14DPercentageChangeSchema,
-  floorPrice30DPercentageChange: floorPrice30DPercentageChangeSchema,
-  floorPrice60DPercentageChange: floorPrice60DPercentageChangeSchema,
-  floorPrice1YPercentageChange: floorPrice1YPercentageChangeSchema,
-  explorers: s.array(s.lazy(() => explorerSchema)),
-  userFavoritesCount: s.int(),
-  ath: athSchema,
-  athChangePercentage: athChangePercentageSchema,
-  athDate: athDateSchema,
-  _keysMap: {
-    webSlug: "web_slug",
-    contractAddress: "contract_address",
-    assetPlatformId: "asset_platform_id",
-    bannerImage: "banner_image",
-    nativeCurrency: "native_currency",
-    nativeCurrencySymbol: "native_currency_symbol",
-    marketCapRank: "market_cap_rank",
-    floorPrice: "floor_price",
-    marketCap: "market_cap",
-    volume24H: "volume_24h",
-    floorPriceInUsd24HPercentageChange: "floor_price_in_usd_24h_percentage_change",
-    floorPrice24HPercentageChange: "floor_price_24h_percentage_change",
-    marketCap24HPercentageChange: "market_cap_24h_percentage_change",
-    volume24HPercentageChange: "volume_24h_percentage_change",
-    numberOfUniqueAddresses: "number_of_unique_addresses",
-    numberOfUniqueAddresses24HPercentageChange: "number_of_unique_addresses_24h_percentage_change",
-    volumeInUsd24HPercentageChange: "volume_in_usd_24h_percentage_change",
-    totalSupply: "total_supply",
-    oneDaySales: "one_day_sales",
-    oneDaySales24HPercentageChange: "one_day_sales_24h_percentage_change",
-    oneDayAverageSalePrice: "one_day_average_sale_price",
-    oneDayAverageSalePrice24HPercentageChange: "one_day_average_sale_price_24h_percentage_change",
-    floorPrice7DPercentageChange: "floor_price_7d_percentage_change",
-    floorPrice14DPercentageChange: "floor_price_14d_percentage_change",
-    floorPrice30DPercentageChange: "floor_price_30d_percentage_change",
-    floorPrice60DPercentageChange: "floor_price_60d_percentage_change",
-    floorPrice1YPercentageChange: "floor_price_1y_percentage_change",
-    userFavoritesCount: "user_favorites_count",
-    athChangePercentage: "ath_change_percentage",
-    athDate: "ath_date",
+export const nftDataSchema: Schema<NftData> = s.object<NftData>(
+  {
+    id: s.string(),
+    webSlug: s.string(),
+    contractAddress: s.string(),
+    assetPlatformId: s.string(),
+    name: s.string(),
+    symbol: s.string(),
+    image: imageNftDataSchema,
+    bannerImage: s.string(),
+    description: s.string(),
+    nativeCurrency: s.string(),
+    nativeCurrencySymbol: s.string(),
+    marketCapRank: s.nullable(s.int()),
+    floorPrice: floorPriceSchema,
+    marketCap: marketCapSchema,
+    volume24H: volume24HSchema,
+    floorPriceInUsd24HPercentageChange: s.float64(),
+    floorPrice24HPercentageChange: floorPrice24HPercentageChangeSchema,
+    marketCap24HPercentageChange: marketCap24HPercentageChangeSchema,
+    volume24HPercentageChange: volume24HPercentageChangeSchema,
+    numberOfUniqueAddresses: s.float64(),
+    numberOfUniqueAddresses24HPercentageChange: s.float64(),
+    volumeInUsd24HPercentageChange: s.float64(),
+    totalSupply: s.float64(),
+    oneDaySales: s.nullable(s.float64()),
+    oneDaySales24HPercentageChange: s.float64(),
+    oneDayAverageSalePrice: s.nullable(s.float64()),
+    oneDayAverageSalePrice24HPercentageChange: s.float64(),
+    links: linksNftDataSchema,
+    floorPrice7DPercentageChange: floorPrice7DPercentageChangeSchema,
+    floorPrice14DPercentageChange: floorPrice14DPercentageChangeSchema,
+    floorPrice30DPercentageChange: floorPrice30DPercentageChangeSchema,
+    floorPrice60DPercentageChange: floorPrice60DPercentageChangeSchema,
+    floorPrice1YPercentageChange: floorPrice1YPercentageChangeSchema,
+    explorers: s.array(s.lazy(() => explorerSchema)),
+    userFavoritesCount: s.int(),
+    ath: athSchema,
+    athChangePercentage: athChangePercentageSchema,
+    athDate: athDateSchema,
+    _keysMap: {
+      webSlug: "web_slug",
+      contractAddress: "contract_address",
+      assetPlatformId: "asset_platform_id",
+      bannerImage: "banner_image",
+      nativeCurrency: "native_currency",
+      nativeCurrencySymbol: "native_currency_symbol",
+      marketCapRank: "market_cap_rank",
+      floorPrice: "floor_price",
+      marketCap: "market_cap",
+      volume24H: "volume_24h",
+      floorPriceInUsd24HPercentageChange: "floor_price_in_usd_24h_percentage_change",
+      floorPrice24HPercentageChange: "floor_price_24h_percentage_change",
+      marketCap24HPercentageChange: "market_cap_24h_percentage_change",
+      volume24HPercentageChange: "volume_24h_percentage_change",
+      numberOfUniqueAddresses: "number_of_unique_addresses",
+      numberOfUniqueAddresses24HPercentageChange: "number_of_unique_addresses_24h_percentage_change",
+      volumeInUsd24HPercentageChange: "volume_in_usd_24h_percentage_change",
+      totalSupply: "total_supply",
+      oneDaySales: "one_day_sales",
+      oneDaySales24HPercentageChange: "one_day_sales_24h_percentage_change",
+      oneDayAverageSalePrice: "one_day_average_sale_price",
+      oneDayAverageSalePrice24HPercentageChange: "one_day_average_sale_price_24h_percentage_change",
+      floorPrice7DPercentageChange: "floor_price_7d_percentage_change",
+      floorPrice14DPercentageChange: "floor_price_14d_percentage_change",
+      floorPrice30DPercentageChange: "floor_price_30d_percentage_change",
+      floorPrice60DPercentageChange: "floor_price_60d_percentage_change",
+      floorPrice1YPercentageChange: "floor_price_1y_percentage_change",
+      userFavoritesCount: "user_favorites_count",
+      athChangePercentage: "ath_change_percentage",
+      athDate: "ath_date",
+    },
   },
-});
+  { additionalProperties: s.json() },
+);

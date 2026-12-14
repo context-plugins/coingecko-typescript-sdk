@@ -5,7 +5,10 @@ import type { RequestOptions } from "../core/api-request.js";
 import { anyAuth } from "../core/auth/schemes.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
-import { order6Schema, type Order6 } from "../models/order6.js";
+import {
+  orderPublicTreasuryTransactionHistorySchema,
+  type OrderPublicTreasuryTransactionHistory,
+} from "../models/order-public-treasury-transaction-history.js";
 import {
   publicTreasuryEntityChartSchema,
   type PublicTreasuryEntityChart,
@@ -46,7 +49,7 @@ export class PublicTreasuryApi {
    * could not be obtained
    */
   publicTreasuryEntity(
-    request: PublicTreasuryApi.PublicTreasuryEntityRequest,
+    request: PublicTreasuryApi.PublicTreasuryEntityRequest = {},
     options?: RequestOptions,
   ): ApiPromise<PublicTreasuryEntity, ApiError> {
     return this.#rawClient.execute(
@@ -96,7 +99,7 @@ export class PublicTreasuryApi {
    * could not be obtained
    */
   publicTreasuryEntityChart(
-    request: PublicTreasuryApi.PublicTreasuryEntityChartRequest,
+    request: PublicTreasuryApi.PublicTreasuryEntityChartRequest = {},
     options?: RequestOptions,
   ): ApiPromise<PublicTreasuryEntityChart, ApiError> {
     return this.#rawClient.execute(
@@ -142,7 +145,7 @@ export class PublicTreasuryApi {
    * could not be obtained
    */
   publicTreasuryTransactionHistory(
-    request: PublicTreasuryApi.PublicTreasuryTransactionHistoryRequest,
+    request: PublicTreasuryApi.PublicTreasuryTransactionHistoryRequest = {},
     options?: RequestOptions,
   ): ApiPromise<PublicTreasuryTransactionHistory, ApiError> {
     return this.#rawClient.execute(
@@ -156,7 +159,11 @@ export class PublicTreasuryApi {
         query: [
           { name: "per_page", value: request.perPage, schema: s.optional(s.int()) },
           { name: "page", value: request.page, schema: s.optional(s.int()) },
-          { name: "order", value: request.order, schema: s.optional(s.lazy(() => order6Schema)) },
+          {
+            name: "order",
+            value: request.order,
+            schema: s.optional(s.lazy(() => orderPublicTreasuryTransactionHistorySchema)),
+          },
           { name: "coin_ids", value: request.coinIds, schema: s.optional(s.string()) },
         ],
         headers: [],
@@ -225,7 +232,7 @@ export namespace PublicTreasuryApi {
     /** Page through results. Default value: 1 */
     page?: number;
     /** Sort order of transactions. Default: `date_desc` */
-    order?: Order6;
+    order?: OrderPublicTreasuryTransactionHistory;
     /**
      * Filter transactions by coin IDs, comma-separated if querying more than 1 coin. *refers to
      * [`/coins/list`](/reference/coins-list).

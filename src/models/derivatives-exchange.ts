@@ -1,5 +1,5 @@
 import * as s from "../core/validation/index.js";
-import type { Schema } from "../core/validation/schema.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
 
 export type DerivativesExchange = {
   /** Derivatives exchange name */
@@ -24,25 +24,30 @@ export type DerivativesExchange = {
   description: string;
   /** Derivatives exchange website URL */
   url: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
 };
 
-export const derivativesExchangeSchema: Schema<DerivativesExchange> = s.object<DerivativesExchange>({
-  name: s.string(),
-  id: s.string(),
-  openInterestBtc: s.float64(),
-  tradeVolume24HBtc: s.string(),
-  numberOfPerpetualPairs: s.int(),
-  numberOfFuturesPairs: s.int(),
-  image: s.string(),
-  yearEstablished: s.nullable(s.int()),
-  country: s.nullable(s.string()),
-  description: s.string(),
-  url: s.string(),
-  _keysMap: {
-    openInterestBtc: "open_interest_btc",
-    tradeVolume24HBtc: "trade_volume_24h_btc",
-    numberOfPerpetualPairs: "number_of_perpetual_pairs",
-    numberOfFuturesPairs: "number_of_futures_pairs",
-    yearEstablished: "year_established",
+export const derivativesExchangeSchema: Schema<DerivativesExchange> = s.object<DerivativesExchange>(
+  {
+    name: s.string(),
+    id: s.string(),
+    openInterestBtc: s.float64(),
+    tradeVolume24HBtc: s.string(),
+    numberOfPerpetualPairs: s.int(),
+    numberOfFuturesPairs: s.int(),
+    image: s.string(),
+    yearEstablished: s.nullable(s.int()),
+    country: s.nullable(s.string()),
+    description: s.string(),
+    url: s.string(),
+    _keysMap: {
+      openInterestBtc: "open_interest_btc",
+      tradeVolume24HBtc: "trade_volume_24h_btc",
+      numberOfPerpetualPairs: "number_of_perpetual_pairs",
+      numberOfFuturesPairs: "number_of_futures_pairs",
+      yearEstablished: "year_established",
+    },
   },
-});
+  { additionalProperties: s.json() },
+);

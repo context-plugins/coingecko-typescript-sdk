@@ -8,7 +8,7 @@ Accessor: `client.nfts` · Source: `src/resources/nfts.ts` · 3 operations · Re
 
 ### nftsContractAddress
 
-- **Signature**: `nftsContractAddress(request: Nfts.NftsContractAddressRequest, options?: RequestOptions): ApiPromise<NftData, ApiError>`
+- **Signature**: `nftsContractAddress(request?: Nfts.NftsContractAddressRequest, options?: RequestOptions): ApiPromise<NftData, ApiError>`
 - **Wire**: `GET /nfts/{asset_platform_id}/contract/{contract_address}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -28,7 +28,7 @@ Accessor: `client.nfts` · Source: `src/resources/nfts.ts` · 3 operations · Re
 
 ### nftsId
 
-- **Signature**: `nftsId(request: Nfts.NftsIdRequest, options?: RequestOptions): ApiPromise<NftData, ApiError>`
+- **Signature**: `nftsId(request?: Nfts.NftsIdRequest, options?: RequestOptions): ApiPromise<NftData, ApiError>`
 - **Wire**: `GET /nfts/{id}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -47,7 +47,7 @@ Accessor: `client.nfts` · Source: `src/resources/nfts.ts` · 3 operations · Re
 
 ### nftsList
 
-- **Signature**: `nftsList(request: Nfts.NftsListRequest, options?: RequestOptions): ApiPromise<NfTsList[], ApiError>`
+- **Signature**: `nftsList(request?: Nfts.NftsListRequest, options?: RequestOptions): ApiPromise<NfTsList[], ApiError>`
 - **Wire**: `GET /nfts/list`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -58,12 +58,12 @@ Accessor: `client.nfts` · Source: `src/resources/nfts.ts` · 3 operations · Re
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `order` | `query` | — | `Order7` | no |
+| `order` | `query` | — | `OrderNftsList` | no |
 | `perPage` | `query` | `per_page` | `number` | no |
 | `page` | `query` | — | `number` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Order7` | `order7Schema` | `src/models/order7.ts` |
+| `OrderNftsList` | `orderNftsListSchema` | `src/models/order-nfts-list.ts` |
 | `NfTsList` | `nfTsListSchema` | `src/models/nf-ts-list.ts` |
 

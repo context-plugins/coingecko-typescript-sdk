@@ -6,7 +6,10 @@ import { anyAuth } from "../core/auth/schemes.js";
 import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
 import { categoriesListSchema, type CategoriesList } from "../models/categories-list.js";
-import { category1Schema, type Category1 } from "../models/category1.js";
+import {
+  categoryCoinsCategoriesSchema,
+  type CategoryCoinsCategories,
+} from "../models/category-coins-categories.js";
 import { coinsContractAddressSchema, type CoinsContractAddress } from "../models/coins-contract-address.js";
 import { coinsIdHistorySchema, type CoinsIdHistory } from "../models/coins-id-history.js";
 import { coinsIdTickersSchema, type CoinsIdTickers } from "../models/coins-id-tickers.js";
@@ -19,9 +22,9 @@ import { dexPairFormatSchema, type DexPairFormat } from "../models/dex-pair-form
 import { includeTokensSchema, type IncludeTokens } from "../models/include-tokens.js";
 import { intervalSchema, type Interval } from "../models/interval.js";
 import { localeSchema, type Locale } from "../models/locale.js";
+import { orderCoinsCategoriesSchema, type OrderCoinsCategories } from "../models/order-coins-categories.js";
+import { orderCoinsIdTickersSchema, type OrderCoinsIdTickers } from "../models/order-coins-id-tickers.js";
 import { orderSchema, type Order } from "../models/order.js";
-import { order1Schema, type Order1 } from "../models/order1.js";
-import { order2Schema, type Order2 } from "../models/order2.js";
 import { precisionSchema, type Precision } from "../models/precision.js";
 import { statusSchema, type Status } from "../models/status.js";
 import type { Servers } from "../servers.js";
@@ -55,21 +58,27 @@ export class Coins {
    * could not be obtained
    */
   coinsCategories(
-    request: Coins.CoinsCategoriesRequest,
+    request: Coins.CoinsCategoriesRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<Category1[], ApiError> {
+  ): ApiPromise<CategoryCoinsCategories[], ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
         urlTemplate: this.#servers.default("/coins/categories"),
         auth: anyAuth(this.#auth.headerAuth, this.#auth.queryAuth),
         pathParams: [],
-        query: [{ name: "order", value: request.order, schema: s.optional(s.lazy(() => order2Schema)) }],
+        query: [
+          {
+            name: "order",
+            value: request.order,
+            schema: s.optional(s.lazy(() => orderCoinsCategoriesSchema)),
+          },
+        ],
         headers: [],
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: s.array(s.lazy(() => category1Schema)) },
+        success: { kind: "json", schema: s.array(s.lazy(() => categoryCoinsCategoriesSchema)) },
         errorFactory: ApiError,
       },
       options,
@@ -126,7 +135,7 @@ export class Coins {
    * could not be obtained
    */
   coinsContractAddress(
-    request: Coins.CoinsContractAddressRequest,
+    request: Coins.CoinsContractAddressRequest = {},
     options?: RequestOptions,
   ): ApiPromise<CoinsContractAddress, ApiError> {
     return this.#rawClient.execute(
@@ -169,7 +178,7 @@ export class Coins {
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
-  coinsId(request: Coins.CoinsIdRequest, options?: RequestOptions): ApiPromise<CoinsId, ApiError> {
+  coinsId(request: Coins.CoinsIdRequest = {}, options?: RequestOptions): ApiPromise<CoinsId, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -221,7 +230,7 @@ export class Coins {
    * could not be obtained
    */
   coinsIdHistory(
-    request: Coins.CoinsIdHistoryRequest,
+    request: Coins.CoinsIdHistoryRequest = {},
     options?: RequestOptions,
   ): ApiPromise<CoinsIdHistory, ApiError> {
     return this.#rawClient.execute(
@@ -261,7 +270,7 @@ export class Coins {
    * could not be obtained
    */
   coinsIdMarketChart(
-    request: Coins.CoinsIdMarketChartRequest,
+    request: Coins.CoinsIdMarketChartRequest = {},
     options?: RequestOptions,
   ): ApiPromise<CoinsMarketChart, ApiError> {
     return this.#rawClient.execute(
@@ -303,7 +312,7 @@ export class Coins {
    * could not be obtained
    */
   coinsIdMarketChartRange(
-    request: Coins.CoinsIdMarketChartRangeRequest,
+    request: Coins.CoinsIdMarketChartRangeRequest = {},
     options?: RequestOptions,
   ): ApiPromise<CoinsMarketChart, ApiError> {
     return this.#rawClient.execute(
@@ -343,7 +352,10 @@ export class Coins {
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
-  coinsIdOhlc(request: Coins.CoinsIdOhlcRequest, options?: RequestOptions): ApiPromise<number[][], ApiError> {
+  coinsIdOhlc(
+    request: Coins.CoinsIdOhlcRequest = {},
+    options?: RequestOptions,
+  ): ApiPromise<number[][], ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -382,7 +394,7 @@ export class Coins {
    * could not be obtained
    */
   coinsIdTickers(
-    request: Coins.CoinsIdTickersRequest,
+    request: Coins.CoinsIdTickersRequest = {},
     options?: RequestOptions,
   ): ApiPromise<CoinsIdTickers, ApiError> {
     return this.#rawClient.execute(
@@ -399,7 +411,11 @@ export class Coins {
             schema: s.optional(s.boolean()),
           },
           { name: "page", value: request.page, schema: s.optional(s.int()) },
-          { name: "order", value: request.order, schema: s.optional(s.lazy(() => order1Schema)) },
+          {
+            name: "order",
+            value: request.order,
+            schema: s.optional(s.lazy(() => orderCoinsIdTickersSchema)),
+          },
           { name: "depth", value: request.depth, schema: s.optional(s.boolean()) },
           {
             name: "dex_pair_format",
@@ -432,7 +448,10 @@ export class Coins {
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
-  coinsList(request: Coins.CoinsListRequest, options?: RequestOptions): ApiPromise<CoinsList[], ApiError> {
+  coinsList(
+    request: Coins.CoinsListRequest = {},
+    options?: RequestOptions,
+  ): ApiPromise<CoinsList[], ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -469,7 +488,7 @@ export class Coins {
    * could not be obtained
    */
   coinsMarkets(
-    request: Coins.CoinsMarketsRequest,
+    request: Coins.CoinsMarketsRequest = {},
     options?: RequestOptions,
   ): ApiPromise<CoinsMarket[], ApiError> {
     return this.#rawClient.execute(
@@ -533,7 +552,7 @@ export class Coins {
    * could not be obtained
    */
   contractAddressMarketChart(
-    request: Coins.ContractAddressMarketChartRequest,
+    request: Coins.ContractAddressMarketChartRequest = {},
     options?: RequestOptions,
   ): ApiPromise<CoinsMarketChart, ApiError> {
     return this.#rawClient.execute(
@@ -582,7 +601,7 @@ export class Coins {
    * could not be obtained
    */
   contractAddressMarketChartRange(
-    request: Coins.ContractAddressMarketChartRangeRequest,
+    request: Coins.ContractAddressMarketChartRangeRequest = {},
     options?: RequestOptions,
   ): ApiPromise<CoinsMarketChart, ApiError> {
     return this.#rawClient.execute(
@@ -619,7 +638,7 @@ export class Coins {
 export namespace Coins {
   export type CoinsCategoriesRequest = {
     /** Sort results by field. Default: `market_cap_desc` */
-    order?: Order2;
+    order?: OrderCoinsCategories;
   };
 
   export type CoinsContractAddressRequest = {
@@ -731,7 +750,7 @@ export namespace Coins {
     /** Page through results */
     page?: number;
     /** Sort the order of responses. Default: trust_score_desc */
-    order?: Order1;
+    order?: OrderCoinsIdTickers;
     /**
      * Include 2% orderbook depth, i.e. `cost_to_move_up_usd` and `cost_to_move_down_usd`. Default:
      * false

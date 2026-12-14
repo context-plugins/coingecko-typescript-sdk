@@ -8,7 +8,7 @@ Accessor: `client.derivatives` · Source: `src/resources/derivatives.ts` · 4 op
 
 ### derivativesExchanges
 
-- **Signature**: `derivativesExchanges(request: Derivatives.DerivativesExchangesRequest, options?: RequestOptions): ApiPromise<DerivativesExchange[], ApiError>`
+- **Signature**: `derivativesExchanges(request?: Derivatives.DerivativesExchangesRequest, options?: RequestOptions): ApiPromise<DerivativesExchange[], ApiError>`
 - **Wire**: `GET /derivatives/exchanges`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -19,18 +19,18 @@ Accessor: `client.derivatives` · Source: `src/resources/derivatives.ts` · 4 op
 
 | Field | Channel | Wire | Type | Req |
 | --- | --- | --- | --- | --- |
-| `order` | `query` | — | `Order4` | no |
+| `order` | `query` | — | `OrderDerivativesExchanges` | no |
 | `perPage` | `query` | `per_page` | `number` | no |
 | `page` | `query` | — | `number` | no |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `Order4` | `order4Schema` | `src/models/order4.ts` |
+| `OrderDerivativesExchanges` | `orderDerivativesExchangesSchema` | `src/models/order-derivatives-exchanges.ts` |
 | `DerivativesExchange` | `derivativesExchangeSchema` | `src/models/derivatives-exchange.ts` |
 
 ### derivativesExchangesId
 
-- **Signature**: `derivativesExchangesId(request: Derivatives.DerivativesExchangesIdRequest, options?: RequestOptions): ApiPromise<DerivativesExchangesId, ApiError>`
+- **Signature**: `derivativesExchangesId(request?: Derivatives.DerivativesExchangesIdRequest, options?: RequestOptions): ApiPromise<DerivativesExchangesId, ApiError>`
 - **Wire**: `GET /derivatives/exchanges/{id}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent

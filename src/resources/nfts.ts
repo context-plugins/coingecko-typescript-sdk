@@ -7,7 +7,7 @@ import type { RawClient } from "../core/raw-client.js";
 import * as s from "../core/validation/index.js";
 import { nfTsListSchema, type NfTsList } from "../models/nf-ts-list.js";
 import { nftDataSchema, type NftData } from "../models/nft-data.js";
-import { order7Schema, type Order7 } from "../models/order7.js";
+import { orderNftsListSchema, type OrderNftsList } from "../models/order-nfts-list.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -40,7 +40,7 @@ export class Nfts {
    * could not be obtained
    */
   nftsContractAddress(
-    request: Nfts.NftsContractAddressRequest,
+    request: Nfts.NftsContractAddressRequest = {},
     options?: RequestOptions,
   ): ApiPromise<NftData, ApiError> {
     return this.#rawClient.execute(
@@ -86,7 +86,7 @@ export class Nfts {
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
-  nftsId(request: Nfts.NftsIdRequest, options?: RequestOptions): ApiPromise<NftData, ApiError> {
+  nftsId(request: Nfts.NftsIdRequest = {}, options?: RequestOptions): ApiPromise<NftData, ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -120,7 +120,7 @@ export class Nfts {
    * timeout, a body that would not decode, a value that would not encode, or a credential that
    * could not be obtained
    */
-  nftsList(request: Nfts.NftsListRequest, options?: RequestOptions): ApiPromise<NfTsList[], ApiError> {
+  nftsList(request: Nfts.NftsListRequest = {}, options?: RequestOptions): ApiPromise<NfTsList[], ApiError> {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -128,7 +128,7 @@ export class Nfts {
         auth: anyAuth(this.#auth.headerAuth, this.#auth.queryAuth),
         pathParams: [],
         query: [
-          { name: "order", value: request.order, schema: s.optional(s.lazy(() => order7Schema)) },
+          { name: "order", value: request.order, schema: s.optional(s.lazy(() => orderNftsListSchema)) },
           { name: "per_page", value: request.perPage, schema: s.optional(s.int()) },
           { name: "page", value: request.page, schema: s.optional(s.int()) },
         ],
@@ -171,7 +171,7 @@ export namespace Nfts {
 
   export type NftsListRequest = {
     /** Sort order of responses. */
-    order?: Order7;
+    order?: OrderNftsList;
     /** Total results per page. Valid values: 1...250 */
     perPage?: number;
     /** Page through results. */

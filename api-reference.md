@@ -7,7 +7,7 @@
 > Source: [Coins](src/resources/coins.ts)
 
 <details>
-<summary><code>coinsCategories(request: Coins.CoinsCategoriesRequest, options?: RequestOptions): ApiPromise&lt;Category1[], ApiError&gt;</code></summary>
+<summary><code>coinsCategories(request?: Coins.CoinsCategoriesRequest, options?: RequestOptions): ApiPromise&lt;CategoryCoinsCategories[], ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -30,7 +30,7 @@ To query all the coins categories with market data (market cap, volume, etc.) on
 ```ts
 try {
   const response = await client.coins.coinsCategories();
-  // TODO: Handle 'response' of type Category1[]
+  // TODO: Handle 'response' of type CategoryCoinsCategories[]
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -48,7 +48,7 @@ try {
 const result = await client.coins.coinsCategories().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Category1[]
+  // TODO: Use 'result.value' of type CategoryCoinsCategories[]
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -64,7 +64,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>order?</code> | <code>[Order2](src/models/order2.ts)</code> | Sort results by field. <br>Default: `market_cap_desc` |
+| <code>order?</code> | <code>[OrderCoinsCategories](src/models/order-coins-categories.ts)</code> | Sort results by field. <br>Default: `market_cap_desc` |
 
 </dd>
 </dl>
@@ -76,12 +76,12 @@ if (result.ok) {
 
 **Direct**: `await client.coins.coinsCategories(request)`
 
-- **OnSuccess**: <code>[Category1](src/models/category1.ts)[]</code>
+- **OnSuccess**: <code>[CategoryCoinsCategories](src/models/category-coins-categories.ts)[]</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.coins.coinsCategories(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Category1[], ApiError&gt;</code>, with `result.value` of type <code>[Category1](src/models/category1.ts)[]</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;CategoryCoinsCategories[], ApiError&gt;</code>, with `result.value` of type <code>[CategoryCoinsCategories](src/models/category-coins-categories.ts)[]</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[CoinGeckoError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -171,7 +171,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>coinsContractAddress(request: Coins.CoinsContractAddressRequest, options?: RequestOptions): ApiPromise&lt;CoinsContractAddress, ApiError&gt;</code></summary>
+<summary><code>coinsContractAddress(request?: Coins.CoinsContractAddressRequest, options?: RequestOptions): ApiPromise&lt;CoinsContractAddress, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -194,8 +194,8 @@ To query all the metadata (image, websites, socials, description, contract addre
 ```ts
 try {
   const response = await client.coins.coinsContractAddress({
-    id: "some example string",
-    contractAddress: "some example string",
+    id: "ethereum",
+    contractAddress: "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
   });
   // TODO: Handle 'response' of type CoinsContractAddress
 } catch (err) {
@@ -212,10 +212,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.coins.coinsContractAddress({
-  id: "some example string",
-  contractAddress: "some example string",
-}).asApiResult();
+const result = await client.coins
+  .coinsContractAddress({ id: "ethereum", contractAddress: "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CoinsContractAddress
@@ -266,7 +265,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>coinsId(request: Coins.CoinsIdRequest, options?: RequestOptions): ApiPromise&lt;CoinsId, ApiError&gt;</code></summary>
+<summary><code>coinsId(request?: Coins.CoinsIdRequest, options?: RequestOptions): ApiPromise&lt;CoinsId, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -362,7 +361,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>coinsIdHistory(request: Coins.CoinsIdHistoryRequest, options?: RequestOptions): ApiPromise&lt;CoinsIdHistory, ApiError&gt;</code></summary>
+<summary><code>coinsIdHistory(request?: Coins.CoinsIdHistoryRequest, options?: RequestOptions): ApiPromise&lt;CoinsIdHistory, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -384,10 +383,7 @@ To query the historical data (price, market cap, 24hrs volume, etc.) at a given 
 
 ```ts
 try {
-  const response = await client.coins.coinsIdHistory({
-    id: "some example string",
-    date: "some example string",
-  });
+  const response = await client.coins.coinsIdHistory({ id: "bitcoin", date: "30-12-2025" });
   // TODO: Handle 'response' of type CoinsIdHistory
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -403,10 +399,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.coins.coinsIdHistory({
-  id: "some example string",
-  date: "some example string",
-}).asApiResult();
+const result = await client.coins.coinsIdHistory({ id: "bitcoin", date: "30-12-2025" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CoinsIdHistory
@@ -458,7 +451,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>coinsIdMarketChart(request: Coins.CoinsIdMarketChartRequest, options?: RequestOptions): ApiPromise&lt;CoinsMarketChart, ApiError&gt;</code></summary>
+<summary><code>coinsIdMarketChart(request?: Coins.CoinsIdMarketChartRequest, options?: RequestOptions): ApiPromise&lt;CoinsMarketChart, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -480,11 +473,7 @@ To get the historical chart data of a coin including time in UNIX, price, market
 
 ```ts
 try {
-  const response = await client.coins.coinsIdMarketChart({
-    id: "some example string",
-    vsCurrency: "some example string",
-    days: "some example string",
-  });
+  const response = await client.coins.coinsIdMarketChart({ id: "bitcoin", vsCurrency: "usd", days: "1" });
   // TODO: Handle 'response' of type CoinsMarketChart
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -500,11 +489,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.coins.coinsIdMarketChart({
-  id: "some example string",
-  vsCurrency: "some example string",
-  days: "some example string",
-}).asApiResult();
+const result = await client.coins
+  .coinsIdMarketChart({ id: "bitcoin", vsCurrency: "usd", days: "1" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CoinsMarketChart
@@ -558,7 +545,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>coinsIdMarketChartRange(request: Coins.CoinsIdMarketChartRangeRequest, options?: RequestOptions): ApiPromise&lt;CoinsMarketChart, ApiError&gt;</code></summary>
+<summary><code>coinsIdMarketChartRange(request?: Coins.CoinsIdMarketChartRangeRequest, options?: RequestOptions): ApiPromise&lt;CoinsMarketChart, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -581,10 +568,10 @@ To get the historical chart data of a coin within certain time range in UNIX alo
 ```ts
 try {
   const response = await client.coins.coinsIdMarketChartRange({
-    id: "some example string",
-    vsCurrency: "some example string",
-    from: 1,
-    to: 1,
+    id: "bitcoin",
+    vsCurrency: "usd",
+    from: 1767024000,
+    to: 1777564800,
   });
   // TODO: Handle 'response' of type CoinsMarketChart
 } catch (err) {
@@ -601,12 +588,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.coins.coinsIdMarketChartRange({
-  id: "some example string",
-  vsCurrency: "some example string",
-  from: 1,
-  to: 1,
-}).asApiResult();
+const result = await client.coins
+  .coinsIdMarketChartRange({ id: "bitcoin", vsCurrency: "usd", from: 1767024000, to: 1777564800 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CoinsMarketChart
@@ -660,7 +644,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>coinsIdOhlc(request: Coins.CoinsIdOhlcRequest, options?: RequestOptions): ApiPromise&lt;number[][], ApiError&gt;</code></summary>
+<summary><code>coinsIdOhlc(request?: Coins.CoinsIdOhlcRequest, options?: RequestOptions): ApiPromise&lt;number[][], ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -682,11 +666,7 @@ To get the OHLC chart (Open, High, Low, Close) of a coin based on particular coi
 
 ```ts
 try {
-  const response = await client.coins.coinsIdOhlc({
-    id: "some example string",
-    vsCurrency: "some example string",
-    days: Days._1,
-  });
+  const response = await client.coins.coinsIdOhlc({ id: "bitcoin", vsCurrency: "usd", days: Days._1 });
   // TODO: Handle 'response' of type number[][]
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -702,11 +682,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.coins.coinsIdOhlc({
-  id: "some example string",
-  vsCurrency: "some example string",
-  days: Days._1,
-}).asApiResult();
+const result = await client.coins
+  .coinsIdOhlc({ id: "bitcoin", vsCurrency: "usd", days: Days._1 })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type number[][]
@@ -759,7 +737,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>coinsIdTickers(request: Coins.CoinsIdTickersRequest, options?: RequestOptions): ApiPromise&lt;CoinsIdTickers, ApiError&gt;</code></summary>
+<summary><code>coinsIdTickers(request?: Coins.CoinsIdTickersRequest, options?: RequestOptions): ApiPromise&lt;CoinsIdTickers, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -781,7 +759,7 @@ To query the coin tickers on both centralized exchange (CEX) and decentralized e
 
 ```ts
 try {
-  const response = await client.coins.coinsIdTickers({ id: "some example string" });
+  const response = await client.coins.coinsIdTickers({ id: "bitcoin" });
   // TODO: Handle 'response' of type CoinsIdTickers
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -797,7 +775,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.coins.coinsIdTickers({ id: "some example string" }).asApiResult();
+const result = await client.coins.coinsIdTickers({ id: "bitcoin" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CoinsIdTickers
@@ -820,7 +798,7 @@ if (result.ok) {
 | <code>exchangeIds?</code> | <code>string</code> | Exchange ID. <br>*refers to [`/exchanges/list`](/reference/exchanges-list) |
 | <code>includeExchangeLogo?</code> | <code>boolean</code> | Include exchange logo. <br>Default: false |
 | <code>page?</code> | <code>number</code> | Page through results |
-| <code>order?</code> | <code>[Order1](src/models/order1.ts)</code> | Sort the order of responses. <br>Default: trust_score_desc |
+| <code>order?</code> | <code>[OrderCoinsIdTickers](src/models/order-coins-id-tickers.ts)</code> | Sort the order of responses. <br>Default: trust_score_desc |
 | <code>depth?</code> | <code>boolean</code> | Include 2% orderbook depth, i.e. `cost_to_move_up_usd` and `cost_to_move_down_usd`. <br>Default: false |
 | <code>dexPairFormat?</code> | <code>[DexPairFormat](src/models/dex-pair-format.ts)</code> | Set to `symbol` to display DEX pair base and target as symbols. <br>Default: `contract_address` |
 
@@ -853,7 +831,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>coinsList(request: Coins.CoinsListRequest, options?: RequestOptions): ApiPromise&lt;CoinsList[], ApiError&gt;</code></summary>
+<summary><code>coinsList(request?: Coins.CoinsListRequest, options?: RequestOptions): ApiPromise&lt;CoinsList[], ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -942,7 +920,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>coinsMarkets(request: Coins.CoinsMarketsRequest, options?: RequestOptions): ApiPromise&lt;CoinsMarket[], ApiError&gt;</code></summary>
+<summary><code>coinsMarkets(request?: Coins.CoinsMarketsRequest, options?: RequestOptions): ApiPromise&lt;CoinsMarket[], ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -964,7 +942,7 @@ To query all the supported coins with price, market cap, volume and market relat
 
 ```ts
 try {
-  const response = await client.coins.coinsMarkets({ vsCurrency: "some example string" });
+  const response = await client.coins.coinsMarkets({ vsCurrency: "usd" });
   // TODO: Handle 'response' of type CoinsMarket[]
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -980,7 +958,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.coins.coinsMarkets({ vsCurrency: "some example string" }).asApiResult();
+const result = await client.coins.coinsMarkets({ vsCurrency: "usd" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CoinsMarket[]
@@ -1043,7 +1021,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>contractAddressMarketChart(request: Coins.ContractAddressMarketChartRequest, options?: RequestOptions): ApiPromise&lt;CoinsMarketChart, ApiError&gt;</code></summary>
+<summary><code>contractAddressMarketChart(request?: Coins.ContractAddressMarketChartRequest, options?: RequestOptions): ApiPromise&lt;CoinsMarketChart, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1066,10 +1044,10 @@ To get the historical chart data including time in UNIX, price, market cap and 2
 ```ts
 try {
   const response = await client.coins.contractAddressMarketChart({
-    id: "some example string",
-    contractAddress: "some example string",
-    vsCurrency: "some example string",
-    days: "some example string",
+    id: "ethereum",
+    contractAddress: "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    vsCurrency: "usd",
+    days: "1",
   });
   // TODO: Handle 'response' of type CoinsMarketChart
 } catch (err) {
@@ -1086,12 +1064,14 @@ try {
 <dd>
 
 ```ts
-const result = await client.coins.contractAddressMarketChart({
-  id: "some example string",
-  contractAddress: "some example string",
-  vsCurrency: "some example string",
-  days: "some example string",
-}).asApiResult();
+const result = await client.coins
+  .contractAddressMarketChart({
+    id: "ethereum",
+    contractAddress: "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    vsCurrency: "usd",
+    days: "1",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CoinsMarketChart
@@ -1146,7 +1126,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>contractAddressMarketChartRange(request: Coins.ContractAddressMarketChartRangeRequest, options?: RequestOptions): ApiPromise&lt;CoinsMarketChart, ApiError&gt;</code></summary>
+<summary><code>contractAddressMarketChartRange(request?: Coins.ContractAddressMarketChartRangeRequest, options?: RequestOptions): ApiPromise&lt;CoinsMarketChart, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1169,11 +1149,11 @@ To get the historical chart data within certain time range in UNIX along with pr
 ```ts
 try {
   const response = await client.coins.contractAddressMarketChartRange({
-    id: "some example string",
-    contractAddress: "some example string",
-    vsCurrency: "some example string",
-    from: 1,
-    to: 1,
+    id: "ethereum",
+    contractAddress: "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    vsCurrency: "usd",
+    from: 1767024000,
+    to: 1777564800,
   });
   // TODO: Handle 'response' of type CoinsMarketChart
 } catch (err) {
@@ -1190,13 +1170,15 @@ try {
 <dd>
 
 ```ts
-const result = await client.coins.contractAddressMarketChartRange({
-  id: "some example string",
-  contractAddress: "some example string",
-  vsCurrency: "some example string",
-  from: 1,
-  to: 1,
-}).asApiResult();
+const result = await client.coins
+  .contractAddressMarketChartRange({
+    id: "ethereum",
+    contractAddress: "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    vsCurrency: "usd",
+    from: 1767024000,
+    to: 1777564800,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CoinsMarketChart
@@ -1255,7 +1237,7 @@ if (result.ok) {
 > Source: [Derivatives](src/resources/derivatives.ts)
 
 <details>
-<summary><code>derivativesExchanges(request: Derivatives.DerivativesExchangesRequest, options?: RequestOptions): ApiPromise&lt;DerivativesExchange[], ApiError&gt;</code></summary>
+<summary><code>derivativesExchanges(request?: Derivatives.DerivativesExchangesRequest, options?: RequestOptions): ApiPromise&lt;DerivativesExchange[], ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1312,7 +1294,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>order?</code> | <code>[Order4](src/models/order4.ts)</code> | Sort order of responses. <br>Default: `open_interest_btc_desc` |
+| <code>order?</code> | <code>[OrderDerivativesExchanges](src/models/order-derivatives-exchanges.ts)</code> | Sort order of responses. <br>Default: `open_interest_btc_desc` |
 | <code>perPage?</code> | <code>number</code> | Total results per page. |
 | <code>page?</code> | <code>number</code> | Page through results. <br>Default value: 1 |
 
@@ -1345,7 +1327,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>derivativesExchangesId(request: Derivatives.DerivativesExchangesIdRequest, options?: RequestOptions): ApiPromise&lt;DerivativesExchangesId, ApiError&gt;</code></summary>
+<summary><code>derivativesExchangesId(request?: Derivatives.DerivativesExchangesIdRequest, options?: RequestOptions): ApiPromise&lt;DerivativesExchangesId, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1367,7 +1349,7 @@ To query the derivatives exchange's related data (name, open interest, trade vol
 
 ```ts
 try {
-  const response = await client.derivatives.derivativesExchangesId({ id: "some example string" });
+  const response = await client.derivatives.derivativesExchangesId({ id: "binance_futures" });
   // TODO: Handle 'response' of type DerivativesExchangesId
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -1383,7 +1365,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.derivatives.derivativesExchangesId({ id: "some example string" }).asApiResult();
+const result = await client.derivatives.derivativesExchangesId({ id: "binance_futures" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type DerivativesExchangesId
@@ -1590,7 +1572,7 @@ if (result.ok) {
 > Source: [Entities](src/resources/entities.ts)
 
 <details>
-<summary><code>companiesPublicTreasury(request: Entities.CompaniesPublicTreasuryRequest, options?: RequestOptions): ApiPromise&lt;PublicTreasury, ApiError&gt;</code></summary>
+<summary><code>companiesPublicTreasury(request?: Entities.CompaniesPublicTreasuryRequest, options?: RequestOptions): ApiPromise&lt;PublicTreasury, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1614,7 +1596,7 @@ To query public companies' and governments' cryptocurrency holdings by coin ID
 try {
   const response = await client.entities.companiesPublicTreasury({
     entity: Entity.Companies,
-    coinId: "some example string",
+    coinId: "bitcoin",
   });
   // TODO: Handle 'response' of type PublicTreasury
 } catch (err) {
@@ -1631,10 +1613,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.entities.companiesPublicTreasury({
-  entity: Entity.Companies,
-  coinId: "some example string",
-}).asApiResult();
+const result = await client.entities
+  .companiesPublicTreasury({ entity: Entity.Companies, coinId: "bitcoin" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type PublicTreasury
@@ -1657,7 +1638,7 @@ if (result.ok) {
 | <code>coinId?</code> | <code>string</code> | Coin ID. <br>e.g. `bitcoin`, `ethereum`, `solana`, `binancecoin`<br>**Default**: "bitcoin" |
 | <code>perPage?</code> | <code>number</code> | Total results per page. <br>Default value: 250 <br>Valid values: 1...250 |
 | <code>page?</code> | <code>number</code> | Page through results. <br>Default value: 1 |
-| <code>order?</code> | <code>[Order5](src/models/order5.ts)</code> | Sort order for results. <br>Default: `total_holdings_usd_desc` |
+| <code>order?</code> | <code>[OrderCompaniesPublicTreasury](src/models/order-companies-public-treasury.ts)</code> | Sort order for results. <br>Default: `total_holdings_usd_desc` |
 
 </dd>
 </dl>
@@ -1688,7 +1669,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>entitiesList(request: Entities.EntitiesListRequest, options?: RequestOptions): ApiPromise&lt;EntitiesList[], ApiError&gt;</code></summary>
+<summary><code>entitiesList(request?: Entities.EntitiesListRequest, options?: RequestOptions): ApiPromise&lt;EntitiesList[], ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1858,7 +1839,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>exchanges(request: Exchanges.ExchangesRequest, options?: RequestOptions): ApiPromise&lt;Exchange1[], ApiError&gt;</code></summary>
+<summary><code>exchanges(request?: Exchanges.ExchangesRequest, options?: RequestOptions): ApiPromise&lt;ExchangeExchanges[], ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1881,7 +1862,7 @@ To query all the supported exchanges with exchanges' data (ID, name, country, et
 ```ts
 try {
   const response = await client.exchanges.exchanges();
-  // TODO: Handle 'response' of type Exchange1[]
+  // TODO: Handle 'response' of type ExchangeExchanges[]
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
 }
@@ -1899,7 +1880,7 @@ try {
 const result = await client.exchanges.exchanges().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type Exchange1[]
+  // TODO: Use 'result.value' of type ExchangeExchanges[]
 } else {
   // TODO: Handle 'result', where 'result.payload' is always the Undeclared arm
 }
@@ -1928,12 +1909,12 @@ if (result.ok) {
 
 **Direct**: `await client.exchanges.exchanges(request)`
 
-- **OnSuccess**: <code>[Exchange1](src/models/exchange1.ts)[]</code>
+- **OnSuccess**: <code>[ExchangeExchanges](src/models/exchange-exchanges.ts)[]</code>
 - **OnError**: throws <code>[ApiError](src/core/api-error.ts)</code>, with `err.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm
 
 **As ApiResult**: `await client.exchanges.exchanges(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;Exchange1[], ApiError&gt;</code>, with `result.value` of type <code>[Exchange1](src/models/exchange1.ts)[]</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ExchangeExchanges[], ApiError&gt;</code>, with `result.value` of type <code>[ExchangeExchanges](src/models/exchange-exchanges.ts)[]</code>
 - **OnError**: `result.payload` always the <code>[Undeclared](src/core/api-error.ts)</code> arm, with `result.message`
 
 **Thrown**: <code>[CoinGeckoError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1947,7 +1928,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>exchangesId(request: Exchanges.ExchangesIdRequest, options?: RequestOptions): ApiPromise&lt;ExchangesId, ApiError&gt;</code></summary>
+<summary><code>exchangesId(request?: Exchanges.ExchangesIdRequest, options?: RequestOptions): ApiPromise&lt;ExchangesId, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1969,7 +1950,7 @@ To query exchange's data (name, year established, country, etc.), exchange volum
 
 ```ts
 try {
-  const response = await client.exchanges.exchangesId({ id: "some example string" });
+  const response = await client.exchanges.exchangesId({ id: "binance" });
   // TODO: Handle 'response' of type ExchangesId
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -1985,7 +1966,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.exchanges.exchangesId({ id: "some example string" }).asApiResult();
+const result = await client.exchanges.exchangesId({ id: "binance" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ExchangesId
@@ -2036,7 +2017,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>exchangesIdTickers(request: Exchanges.ExchangesIdTickersRequest, options?: RequestOptions): ApiPromise&lt;CoinsIdTickers, ApiError&gt;</code></summary>
+<summary><code>exchangesIdTickers(request?: Exchanges.ExchangesIdTickersRequest, options?: RequestOptions): ApiPromise&lt;CoinsIdTickers, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2058,7 +2039,7 @@ To query exchange's tickers based on exchange's ID
 
 ```ts
 try {
-  const response = await client.exchanges.exchangesIdTickers({ id: "some example string" });
+  const response = await client.exchanges.exchangesIdTickers({ id: "binance" });
   // TODO: Handle 'response' of type CoinsIdTickers
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -2074,7 +2055,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.exchanges.exchangesIdTickers({ id: "some example string" }).asApiResult();
+const result = await client.exchanges.exchangesIdTickers({ id: "binance" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type CoinsIdTickers
@@ -2098,7 +2079,7 @@ if (result.ok) {
 | <code>includeExchangeLogo?</code> | <code>boolean</code> | Include exchange logo. <br>Default: false |
 | <code>page?</code> | <code>number</code> | Page through results. |
 | <code>depth?</code> | <code>boolean</code> | Include 2% orderbook depth (cost_to_move_up_usd and cost_to_move_down_usd). <br>Default: false |
-| <code>order?</code> | <code>[Order3](src/models/order3.ts)</code> | Sort the order of responses. <br>Default: `trust_score_desc` |
+| <code>order?</code> | <code>[OrderExchangesIdTickers](src/models/order-exchanges-id-tickers.ts)</code> | Sort the order of responses. <br>Default: `trust_score_desc` |
 | <code>dexPairFormat?</code> | <code>[DexPairFormat](src/models/dex-pair-format.ts)</code> | Set to `symbol` to display DEX pair base and target as symbols. <br>Default: `contract_address` |
 
 </dd>
@@ -2130,7 +2111,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>exchangesIdVolumeChart(request: Exchanges.ExchangesIdVolumeChartRequest, options?: RequestOptions): ApiPromise&lt;ExchangeVolumeChart[][], ApiError&gt;</code></summary>
+<summary><code>exchangesIdVolumeChart(request?: Exchanges.ExchangesIdVolumeChartRequest, options?: RequestOptions): ApiPromise&lt;ExchangeVolumeChart[][], ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2152,10 +2133,7 @@ To query the historical volume chart data with time in UNIX and trading volume d
 
 ```ts
 try {
-  const response = await client.exchanges.exchangesIdVolumeChart({
-    id: "some example string",
-    days: Days._1,
-  });
+  const response = await client.exchanges.exchangesIdVolumeChart({ id: "binance", days: Days._1 });
   // TODO: Handle 'response' of type ExchangeVolumeChart[][]
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -2171,10 +2149,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.exchanges.exchangesIdVolumeChart({
-  id: "some example string",
-  days: Days._1,
-}).asApiResult();
+const result = await client.exchanges.exchangesIdVolumeChart({ id: "binance", days: Days._1 }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ExchangeVolumeChart[][]
@@ -2225,7 +2200,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>exchangesList(request: Exchanges.ExchangesListRequest, options?: RequestOptions): ApiPromise&lt;ExchangesList[], ApiError&gt;</code></summary>
+<summary><code>exchangesList(request?: Exchanges.ExchangesListRequest, options?: RequestOptions): ApiPromise&lt;ExchangesList[], ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2473,7 +2448,7 @@ if (result.ok) {
 > Source: [Misc](src/resources/misc.ts)
 
 <details>
-<summary><code>assetPlatformsList(request: Misc.AssetPlatformsListRequest, options?: RequestOptions): ApiPromise&lt;AssetPlatform[], ApiError&gt;</code></summary>
+<summary><code>assetPlatformsList(request?: Misc.AssetPlatformsListRequest, options?: RequestOptions): ApiPromise&lt;AssetPlatform[], ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2637,7 +2612,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>tokenLists(request: Misc.TokenListsRequest, options?: RequestOptions): ApiPromise&lt;TokenLists, ApiError&gt;</code></summary>
+<summary><code>tokenLists(request?: Misc.TokenListsRequest, options?: RequestOptions): ApiPromise&lt;TokenLists, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2659,7 +2634,7 @@ To get full list of tokens of a blockchain network (asset platform) that is supp
 
 ```ts
 try {
-  const response = await client.misc.tokenLists({ assetPlatformId: "some example string" });
+  const response = await client.misc.tokenLists({ assetPlatformId: "ethereum" });
   // TODO: Handle 'response' of type TokenLists
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -2675,7 +2650,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.misc.tokenLists({ assetPlatformId: "some example string" }).asApiResult();
+const result = await client.misc.tokenLists({ assetPlatformId: "ethereum" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TokenLists
@@ -2729,7 +2704,7 @@ if (result.ok) {
 > Source: [Nfts](src/resources/nfts.ts)
 
 <details>
-<summary><code>nftsContractAddress(request: Nfts.NftsContractAddressRequest, options?: RequestOptions): ApiPromise&lt;NftData, ApiError&gt;</code></summary>
+<summary><code>nftsContractAddress(request?: Nfts.NftsContractAddressRequest, options?: RequestOptions): ApiPromise&lt;NftData, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2752,8 +2727,8 @@ To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT
 ```ts
 try {
   const response = await client.nfts.nftsContractAddress({
-    assetPlatformId: "some example string",
-    contractAddress: "some example string",
+    assetPlatformId: "ethereum",
+    contractAddress: "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
   });
   // TODO: Handle 'response' of type NftData
 } catch (err) {
@@ -2770,10 +2745,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.nfts.nftsContractAddress({
-  assetPlatformId: "some example string",
-  contractAddress: "some example string",
-}).asApiResult();
+const result = await client.nfts
+  .nftsContractAddress({
+    assetPlatformId: "ethereum",
+    contractAddress: "0xBd3531dA5CF5857e7CfAA92426877b022e612cf8",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NftData
@@ -2824,7 +2801,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>nftsId(request: Nfts.NftsIdRequest, options?: RequestOptions): ApiPromise&lt;NftData, ApiError&gt;</code></summary>
+<summary><code>nftsId(request?: Nfts.NftsIdRequest, options?: RequestOptions): ApiPromise&lt;NftData, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2846,7 +2823,7 @@ To query all the NFT data (name, floor price, 24hr volume, ...) based on the NFT
 
 ```ts
 try {
-  const response = await client.nfts.nftsId({ id: "some example string" });
+  const response = await client.nfts.nftsId({ id: "pudgy-penguins" });
   // TODO: Handle 'response' of type NftData
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -2862,7 +2839,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.nfts.nftsId({ id: "some example string" }).asApiResult();
+const result = await client.nfts.nftsId({ id: "pudgy-penguins" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type NftData
@@ -2912,7 +2889,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>nftsList(request: Nfts.NftsListRequest, options?: RequestOptions): ApiPromise&lt;NfTsList[], ApiError&gt;</code></summary>
+<summary><code>nftsList(request?: Nfts.NftsListRequest, options?: RequestOptions): ApiPromise&lt;NfTsList[], ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2969,7 +2946,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>order?</code> | <code>[Order7](src/models/order7.ts)</code> | Sort order of responses. |
+| <code>order?</code> | <code>[OrderNftsList](src/models/order-nfts-list.ts)</code> | Sort order of responses. |
 | <code>perPage?</code> | <code>number</code> | Total results per page. <br>Valid values: 1...250 |
 | <code>page?</code> | <code>number</code> | Page through results. |
 
@@ -3006,7 +2983,7 @@ if (result.ok) {
 > Source: [Onchain](src/resources/onchain.ts)
 
 <details>
-<summary><code>dexesList(request: Onchain.DexesListRequest, options?: RequestOptions): ApiPromise&lt;DexesList, ApiError&gt;</code></summary>
+<summary><code>dexesList(request?: Onchain.DexesListRequest, options?: RequestOptions): ApiPromise&lt;DexesList, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3028,7 +3005,7 @@ To query all the supported decentralized exchanges (DEXs) based on the provided 
 
 ```ts
 try {
-  const response = await client.onchain.dexesList({ network: "some example string" });
+  const response = await client.onchain.dexesList({ network: "eth" });
   // TODO: Handle 'response' of type DexesList
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -3044,7 +3021,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.dexesList({ network: "some example string" }).asApiResult();
+const result = await client.onchain.dexesList({ network: "eth" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type DexesList
@@ -3095,7 +3072,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>latestPoolsList(request: Onchain.LatestPoolsListRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
+<summary><code>latestPoolsList(request?: Onchain.LatestPoolsListRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3185,7 +3162,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>latestPoolsNetwork(request: Onchain.LatestPoolsNetworkRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
+<summary><code>latestPoolsNetwork(request?: Onchain.LatestPoolsNetworkRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3207,7 +3184,7 @@ To query all the latest pools based on the provided network
 
 ```ts
 try {
-  const response = await client.onchain.latestPoolsNetwork({ network: "some example string" });
+  const response = await client.onchain.latestPoolsNetwork({ network: "eth" });
   // TODO: Handle 'response' of type Pool
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -3223,7 +3200,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.latestPoolsNetwork({ network: "some example string" }).asApiResult();
+const result = await client.onchain.latestPoolsNetwork({ network: "eth" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type Pool
@@ -3276,7 +3253,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>networksList(request: Onchain.NetworksListRequest, options?: RequestOptions): ApiPromise&lt;NetworksList, ApiError&gt;</code></summary>
+<summary><code>networksList(request?: Onchain.NetworksListRequest, options?: RequestOptions): ApiPromise&lt;NetworksList, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3364,7 +3341,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>onchainSimplePrice(request: Onchain.OnchainSimplePriceRequest, options?: RequestOptions): ApiPromise&lt;OnchainSimplePrice, ApiError&gt;</code></summary>
+<summary><code>onchainSimplePrice(request?: Onchain.OnchainSimplePriceRequest, options?: RequestOptions): ApiPromise&lt;OnchainSimplePrice, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3387,8 +3364,8 @@ To get token price based on the provided token contract address on a network
 ```ts
 try {
   const response = await client.onchain.onchainSimplePrice({
-    network: "some example string",
-    addresses: "some example string",
+    network: "eth",
+    addresses: "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
   });
   // TODO: Handle 'response' of type OnchainSimplePrice
 } catch (err) {
@@ -3405,10 +3382,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.onchainSimplePrice({
-  network: "some example string",
-  addresses: "some example string",
-}).asApiResult();
+const result = await client.onchain
+  .onchainSimplePrice({ network: "eth", addresses: "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type OnchainSimplePrice
@@ -3465,7 +3441,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>poolAddress(request: Onchain.PoolAddressRequest, options?: RequestOptions): ApiPromise&lt;PoolAddressData, ApiError&gt;</code></summary>
+<summary><code>poolAddress(request?: Onchain.PoolAddressRequest, options?: RequestOptions): ApiPromise&lt;PoolAddressData, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3488,8 +3464,8 @@ To query the specific pool based on the provided network and pool address
 ```ts
 try {
   const response = await client.onchain.poolAddress({
-    network: "some example string",
-    address: "some example string",
+    network: "eth",
+    address: "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
   });
   // TODO: Handle 'response' of type PoolAddressData
 } catch (err) {
@@ -3506,10 +3482,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.poolAddress({
-  network: "some example string",
-  address: "some example string",
-}).asApiResult();
+const result = await client.onchain
+  .poolAddress({ network: "eth", address: "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type PoolAddressData
@@ -3563,7 +3538,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>poolOhlcvContractAddress(request: Onchain.PoolOhlcvContractAddressRequest, options?: RequestOptions): ApiPromise&lt;Ohlcv, ApiError&gt;</code></summary>
+<summary><code>poolOhlcvContractAddress(request?: Onchain.PoolOhlcvContractAddressRequest, options?: RequestOptions): ApiPromise&lt;Ohlcv, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3586,8 +3561,8 @@ To get the OHLCV chart (Open, High, Low, Close, Volume) of a pool based on the p
 ```ts
 try {
   const response = await client.onchain.poolOhlcvContractAddress({
-    network: "some example string",
-    poolAddress: "some example string",
+    network: "eth",
+    poolAddress: "0x06da0fd433c1a5d7a4faa01111c044910a184553",
     timeframe: Timeframe.Day,
   });
   // TODO: Handle 'response' of type Ohlcv
@@ -3605,11 +3580,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.poolOhlcvContractAddress({
-  network: "some example string",
-  poolAddress: "some example string",
-  timeframe: Timeframe.Day,
-}).asApiResult();
+const result = await client.onchain
+  .poolOhlcvContractAddress({
+    network: "eth",
+    poolAddress: "0x06da0fd433c1a5d7a4faa01111c044910a184553",
+    timeframe: Timeframe.Day,
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type Ohlcv
@@ -3667,7 +3644,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>poolTokenInfoContractAddress(request: Onchain.PoolTokenInfoContractAddressRequest, options?: RequestOptions): ApiPromise&lt;PoolTokensInfo, ApiError&gt;</code></summary>
+<summary><code>poolTokenInfoContractAddress(request?: Onchain.PoolTokenInfoContractAddressRequest, options?: RequestOptions): ApiPromise&lt;PoolTokensInfo, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3690,8 +3667,8 @@ To query pool metadata (base and quote token details, image, socials, websites, 
 ```ts
 try {
   const response = await client.onchain.poolTokenInfoContractAddress({
-    network: "some example string",
-    poolAddress: "some example string",
+    network: "solana",
+    poolAddress: "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt",
   });
   // TODO: Handle 'response' of type PoolTokensInfo
 } catch (err) {
@@ -3708,10 +3685,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.poolTokenInfoContractAddress({
-  network: "some example string",
-  poolAddress: "some example string",
-}).asApiResult();
+const result = await client.onchain
+  .poolTokenInfoContractAddress({
+    network: "solana",
+    poolAddress: "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type PoolTokensInfo
@@ -3732,7 +3711,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>network?</code> | <code>string</code> | Network ID. <br>*refers to [`/onchain/networks`](/reference/networks-list).<br>**Default**: "solana" |
 | <code>poolAddress?</code> | <code>string</code> | Pool contract address.<br>**Default**: "8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt" |
-| <code>include?</code> | <code>[Include2](src/models/include2.ts)</code> | Attributes to include. |
+| <code>include?</code> | <code>[IncludePoolTokenInfoContractAddress](src/models/include-pool-token-info-contract-address.ts)</code> | Attributes to include. |
 
 </dd>
 </dl>
@@ -3763,7 +3742,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>poolTradesContractAddress(request: Onchain.PoolTradesContractAddressRequest, options?: RequestOptions): ApiPromise&lt;Trades, ApiError&gt;</code></summary>
+<summary><code>poolTradesContractAddress(request?: Onchain.PoolTradesContractAddressRequest, options?: RequestOptions): ApiPromise&lt;Trades, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3786,8 +3765,8 @@ To query the last 300 trades in the past 24 hours based on the provided pool add
 ```ts
 try {
   const response = await client.onchain.poolTradesContractAddress({
-    network: "some example string",
-    poolAddress: "some example string",
+    network: "eth",
+    poolAddress: "0x06da0fd433c1a5d7a4faa01111c044910a184553",
   });
   // TODO: Handle 'response' of type Trades
 } catch (err) {
@@ -3804,10 +3783,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.poolTradesContractAddress({
-  network: "some example string",
-  poolAddress: "some example string",
-}).asApiResult();
+const result = await client.onchain
+  .poolTradesContractAddress({ network: "eth", poolAddress: "0x06da0fd433c1a5d7a4faa01111c044910a184553" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type Trades
@@ -3860,7 +3838,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>poolsAddresses(request: Onchain.PoolsAddressesRequest, options?: RequestOptions): ApiPromise&lt;MultiPoolAddressData, ApiError&gt;</code></summary>
+<summary><code>poolsAddresses(request?: Onchain.PoolsAddressesRequest, options?: RequestOptions): ApiPromise&lt;MultiPoolAddressData, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3883,8 +3861,8 @@ To query multiple pools based on the provided network and pool addresses
 ```ts
 try {
   const response = await client.onchain.poolsAddresses({
-    network: "some example string",
-    addresses: "some example string",
+    network: "eth",
+    addresses: "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
   });
   // TODO: Handle 'response' of type MultiPoolAddressData
 } catch (err) {
@@ -3901,10 +3879,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.poolsAddresses({
-  network: "some example string",
-  addresses: "some example string",
-}).asApiResult();
+const result = await client.onchain
+  .poolsAddresses({ network: "eth", addresses: "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MultiPoolAddressData
@@ -3958,7 +3935,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>searchPools(request: Onchain.SearchPoolsRequest, options?: RequestOptions): ApiPromise&lt;PoolSearch, ApiError&gt;</code></summary>
+<summary><code>searchPools(request?: Onchain.SearchPoolsRequest, options?: RequestOptions): ApiPromise&lt;PoolSearch, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4049,7 +4026,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>tokenDataContractAddress(request: Onchain.TokenDataContractAddressRequest, options?: RequestOptions): ApiPromise&lt;TokenData, ApiError&gt;</code></summary>
+<summary><code>tokenDataContractAddress(request?: Onchain.TokenDataContractAddressRequest, options?: RequestOptions): ApiPromise&lt;TokenData, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4072,8 +4049,8 @@ To query specific token data based on the provided token contract address on a n
 ```ts
 try {
   const response = await client.onchain.tokenDataContractAddress({
-    network: "some example string",
-    address: "some example string",
+    network: "eth",
+    address: "0xdac17f958d2ee523a2206206994597c13d831ec7",
   });
   // TODO: Handle 'response' of type TokenData
 } catch (err) {
@@ -4090,10 +4067,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.tokenDataContractAddress({
-  network: "some example string",
-  address: "some example string",
-}).asApiResult();
+const result = await client.onchain
+  .tokenDataContractAddress({ network: "eth", address: "0xdac17f958d2ee523a2206206994597c13d831ec7" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TokenData
@@ -4147,7 +4123,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>tokenInfoContractAddress(request: Onchain.TokenInfoContractAddressRequest, options?: RequestOptions): ApiPromise&lt;TokenInfo, ApiError&gt;</code></summary>
+<summary><code>tokenInfoContractAddress(request?: Onchain.TokenInfoContractAddressRequest, options?: RequestOptions): ApiPromise&lt;TokenInfo, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4170,8 +4146,8 @@ To query token metadata (name, symbol, CoinGecko ID, image, socials, websites, d
 ```ts
 try {
   const response = await client.onchain.tokenInfoContractAddress({
-    network: "some example string",
-    address: "some example string",
+    network: "solana",
+    address: "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
   });
   // TODO: Handle 'response' of type TokenInfo
 } catch (err) {
@@ -4188,10 +4164,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.tokenInfoContractAddress({
-  network: "some example string",
-  address: "some example string",
-}).asApiResult();
+const result = await client.onchain
+  .tokenInfoContractAddress({ network: "solana", address: "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type TokenInfo
@@ -4242,7 +4217,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>tokensDataContractAddresses(request: Onchain.TokensDataContractAddressesRequest, options?: RequestOptions): ApiPromise&lt;MultiTokenData, ApiError&gt;</code></summary>
+<summary><code>tokensDataContractAddresses(request?: Onchain.TokensDataContractAddressesRequest, options?: RequestOptions): ApiPromise&lt;MultiTokenData, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4265,8 +4240,8 @@ To query multiple tokens data based on the provided token contract addresses on 
 ```ts
 try {
   const response = await client.onchain.tokensDataContractAddresses({
-    network: "some example string",
-    addresses: "some example string",
+    network: "solana",
+    addresses: "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,2g4LS3y2myPe6vj9wTvoBE1wKqxvhnZPoZA9QU9upump",
   });
   // TODO: Handle 'response' of type MultiTokenData
 } catch (err) {
@@ -4283,10 +4258,12 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.tokensDataContractAddresses({
-  network: "some example string",
-  addresses: "some example string",
-}).asApiResult();
+const result = await client.onchain
+  .tokensDataContractAddresses({
+    network: "solana",
+    addresses: "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,2g4LS3y2myPe6vj9wTvoBE1wKqxvhnZPoZA9QU9upump",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type MultiTokenData
@@ -4340,7 +4317,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>tokensInfoRecentUpdated(request: Onchain.TokensInfoRecentUpdatedRequest, options?: RequestOptions): ApiPromise&lt;TokenInfoRecentlyUpdated, ApiError&gt;</code></summary>
+<summary><code>tokensInfoRecentUpdated(request?: Onchain.TokensInfoRecentUpdatedRequest, options?: RequestOptions): ApiPromise&lt;TokenInfoRecentlyUpdated, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4397,7 +4374,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>include?</code> | <code>[Include3](src/models/include3.ts)</code> | Attributes for related resources to include. |
+| <code>include?</code> | <code>[IncludeTokensInfoRecentUpdated](src/models/include-tokens-info-recent-updated.ts)</code> | Attributes for related resources to include. |
 | <code>network?</code> | <code>string</code> | Filter tokens by provided network. <br>*refers to [`/onchain/networks`](/reference/networks-list). |
 
 </dd>
@@ -4429,7 +4406,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>topPoolsContractAddress(request: Onchain.TopPoolsContractAddressRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
+<summary><code>topPoolsContractAddress(request?: Onchain.TopPoolsContractAddressRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4452,8 +4429,8 @@ To query top pools based on the provided token contract address on a network
 ```ts
 try {
   const response = await client.onchain.topPoolsContractAddress({
-    network: "some example string",
-    tokenAddress: "some example string",
+    network: "eth",
+    tokenAddress: "0xdac17f958d2ee523a2206206994597c13d831ec7",
   });
   // TODO: Handle 'response' of type Pool
 } catch (err) {
@@ -4470,10 +4447,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.topPoolsContractAddress({
-  network: "some example string",
-  tokenAddress: "some example string",
-}).asApiResult();
+const result = await client.onchain
+  .topPoolsContractAddress({ network: "eth", tokenAddress: "0xdac17f958d2ee523a2206206994597c13d831ec7" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type Pool
@@ -4497,7 +4473,7 @@ if (result.ok) {
 | <code>include?</code> | <code>string</code> | Attributes to include, comma-separated if more than one. <br>Available values: `base_token`, `quote_token`, `dex` |
 | <code>includeInactiveSource?</code> | <code>boolean</code> | Include tokens from inactive pools using the most recent swap. <br>Default: `false` |
 | <code>page?</code> | <code>number</code> | Page through results. <br>Default value: 1 |
-| <code>sort?</code> | <code>[Sort2](src/models/sort2.ts)</code> | Sort the pools by field. <br>Default: `h24_volume_usd_liquidity_desc` |
+| <code>sort?</code> | <code>[SortTopPoolsContractAddress](src/models/sort-top-pools-contract-address.ts)</code> | Sort the pools by field. <br>Default: `h24_volume_usd_liquidity_desc` |
 | <code>includeGtCommunityData?</code> | <code>boolean</code> | Include GeckoTerminal community data (sentiment votes, suspicious reports). <br>Default: `false` |
 
 </dd>
@@ -4529,7 +4505,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>topPoolsDex(request: Onchain.TopPoolsDexRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
+<summary><code>topPoolsDex(request?: Onchain.TopPoolsDexRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4551,10 +4527,7 @@ To query all the top pools based on the provided network and decentralized excha
 
 ```ts
 try {
-  const response = await client.onchain.topPoolsDex({
-    network: "some example string",
-    dex: "some example string",
-  });
+  const response = await client.onchain.topPoolsDex({ network: "eth", dex: "sushiswap" });
   // TODO: Handle 'response' of type Pool
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -4570,10 +4543,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.topPoolsDex({
-  network: "some example string",
-  dex: "some example string",
-}).asApiResult();
+const result = await client.onchain.topPoolsDex({ network: "eth", dex: "sushiswap" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type Pool
@@ -4628,7 +4598,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>topPoolsNetwork(request: Onchain.TopPoolsNetworkRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
+<summary><code>topPoolsNetwork(request?: Onchain.TopPoolsNetworkRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4650,7 +4620,7 @@ To query all the top pools based on the provided network
 
 ```ts
 try {
-  const response = await client.onchain.topPoolsNetwork({ network: "some example string" });
+  const response = await client.onchain.topPoolsNetwork({ network: "eth" });
   // TODO: Handle 'response' of type Pool
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -4666,7 +4636,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.topPoolsNetwork({ network: "some example string" }).asApiResult();
+const result = await client.onchain.topPoolsNetwork({ network: "eth" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type Pool
@@ -4720,7 +4690,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>trendingPoolsList(request: Onchain.TrendingPoolsListRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
+<summary><code>trendingPoolsList(request?: Onchain.TrendingPoolsListRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4811,7 +4781,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>trendingPoolsNetwork(request: Onchain.TrendingPoolsNetworkRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
+<summary><code>trendingPoolsNetwork(request?: Onchain.TrendingPoolsNetworkRequest, options?: RequestOptions): ApiPromise&lt;Pool, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4833,7 +4803,7 @@ To query the trending pools based on the provided network
 
 ```ts
 try {
-  const response = await client.onchain.trendingPoolsNetwork({ network: "some example string" });
+  const response = await client.onchain.trendingPoolsNetwork({ network: "eth" });
   // TODO: Handle 'response' of type Pool
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -4849,7 +4819,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.onchain.trendingPoolsNetwork({ network: "some example string" }).asApiResult();
+const result = await client.onchain.trendingPoolsNetwork({ network: "eth" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type Pool
@@ -4907,7 +4877,7 @@ if (result.ok) {
 > Source: [PublicTreasuryApi](src/resources/public-treasury-api.ts)
 
 <details>
-<summary><code>publicTreasuryEntity(request: PublicTreasuryApi.PublicTreasuryEntityRequest, options?: RequestOptions): ApiPromise&lt;PublicTreasuryEntity, ApiError&gt;</code></summary>
+<summary><code>publicTreasuryEntity(request?: PublicTreasuryApi.PublicTreasuryEntityRequest, options?: RequestOptions): ApiPromise&lt;PublicTreasuryEntity, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4929,7 +4899,7 @@ To query public companies' and governments' cryptocurrency holdings by entity ID
 
 ```ts
 try {
-  const response = await client.publicTreasuryApi.publicTreasuryEntity({ entityId: "some example string" });
+  const response = await client.publicTreasuryApi.publicTreasuryEntity({ entityId: "strategy" });
   // TODO: Handle 'response' of type PublicTreasuryEntity
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -4945,9 +4915,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.publicTreasuryApi.publicTreasuryEntity({
-  entityId: "some example string",
-}).asApiResult();
+const result = await client.publicTreasuryApi.publicTreasuryEntity({ entityId: "strategy" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type PublicTreasuryEntity
@@ -4999,7 +4967,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>publicTreasuryEntityChart(request: PublicTreasuryApi.PublicTreasuryEntityChartRequest, options?: RequestOptions): ApiPromise&lt;PublicTreasuryEntityChart, ApiError&gt;</code></summary>
+<summary><code>publicTreasuryEntityChart(request?: PublicTreasuryApi.PublicTreasuryEntityChartRequest, options?: RequestOptions): ApiPromise&lt;PublicTreasuryEntityChart, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -5022,9 +4990,9 @@ To query historical cryptocurrency holdings chart of public companies and govern
 ```ts
 try {
   const response = await client.publicTreasuryApi.publicTreasuryEntityChart({
-    entityId: "some example string",
-    coinId: "some example string",
-    days: "some example string",
+    entityId: "strategy",
+    coinId: "bitcoin",
+    days: "365",
   });
   // TODO: Handle 'response' of type PublicTreasuryEntityChart
 } catch (err) {
@@ -5041,11 +5009,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.publicTreasuryApi.publicTreasuryEntityChart({
-  entityId: "some example string",
-  coinId: "some example string",
-  days: "some example string",
-}).asApiResult();
+const result = await client.publicTreasuryApi
+  .publicTreasuryEntityChart({ entityId: "strategy", coinId: "bitcoin", days: "365" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type PublicTreasuryEntityChart
@@ -5098,7 +5064,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>publicTreasuryTransactionHistory(request: PublicTreasuryApi.PublicTreasuryTransactionHistoryRequest, options?: RequestOptions): ApiPromise&lt;PublicTreasuryTransactionHistory, ApiError&gt;</code></summary>
+<summary><code>publicTreasuryTransactionHistory(request?: PublicTreasuryApi.PublicTreasuryTransactionHistoryRequest, options?: RequestOptions): ApiPromise&lt;PublicTreasuryTransactionHistory, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -5120,9 +5086,7 @@ To query public companies' and governments' cryptocurrency transaction history b
 
 ```ts
 try {
-  const response = await client.publicTreasuryApi.publicTreasuryTransactionHistory({
-    entityId: "some example string",
-  });
+  const response = await client.publicTreasuryApi.publicTreasuryTransactionHistory({ entityId: "strategy" });
   // TODO: Handle 'response' of type PublicTreasuryTransactionHistory
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -5138,9 +5102,9 @@ try {
 <dd>
 
 ```ts
-const result = await client.publicTreasuryApi.publicTreasuryTransactionHistory({
-  entityId: "some example string",
-}).asApiResult();
+const result = await client.publicTreasuryApi
+  .publicTreasuryTransactionHistory({ entityId: "strategy" })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type PublicTreasuryTransactionHistory
@@ -5162,7 +5126,7 @@ if (result.ok) {
 | <code>entityId?</code> | <code>string</code> | Public company or government entity ID. <br>*refers to [`/entities/list`](/reference/entities-list).<br>**Default**: "strategy" |
 | <code>perPage?</code> | <code>number</code> | Total results per page. <br>Default value: 100 <br>Valid values: 1...250 |
 | <code>page?</code> | <code>number</code> | Page through results. <br>Default value: 1 |
-| <code>order?</code> | <code>[Order6](src/models/order6.ts)</code> | Sort order of transactions. <br>Default: `date_desc` |
+| <code>order?</code> | <code>[OrderPublicTreasuryTransactionHistory](src/models/order-public-treasury-transaction-history.ts)</code> | Sort order of transactions. <br>Default: `date_desc` |
 | <code>coinIds?</code> | <code>string</code> | Filter transactions by coin IDs, comma-separated if querying more than 1 coin. <br>*refers to [`/coins/list`](/reference/coins-list). |
 
 </dd>
@@ -5366,7 +5330,7 @@ if (result.ok) {
 > Source: [Simple](src/resources/simple.ts)
 
 <details>
-<summary><code>simplePrice(request: Simple.SimplePriceRequest, options?: RequestOptions): ApiPromise&lt;Record&lt;string, SimplePrice&gt;, ApiError&gt;</code></summary>
+<summary><code>simplePrice(request?: Simple.SimplePriceRequest, options?: RequestOptions): ApiPromise&lt;Record&lt;string, SimplePrice&gt;, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -5388,7 +5352,7 @@ To query the prices of one or more coins by using their unique Coin API IDs, sym
 
 ```ts
 try {
-  const response = await client.simple.simplePrice({ vsCurrencies: "some example string" });
+  const response = await client.simple.simplePrice({ vsCurrencies: "usd" });
   // TODO: Handle 'response' of type Record<string, SimplePrice>
 } catch (err) {
   // TODO: Handle 'err' of type ApiError, where 'err.payload' is always the Undeclared arm
@@ -5404,7 +5368,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.simple.simplePrice({ vsCurrencies: "some example string" }).asApiResult();
+const result = await client.simple.simplePrice({ vsCurrencies: "usd" }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type Record<string, SimplePrice>
@@ -5539,7 +5503,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>simpleTokenPrice(request: Simple.SimpleTokenPriceRequest, options?: RequestOptions): ApiPromise&lt;Record&lt;string, SimplePrice&gt;, ApiError&gt;</code></summary>
+<summary><code>simpleTokenPrice(request?: Simple.SimpleTokenPriceRequest, options?: RequestOptions): ApiPromise&lt;Record&lt;string, SimplePrice&gt;, ApiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -5562,9 +5526,9 @@ To query one or more token prices by using their token contract addresses
 ```ts
 try {
   const response = await client.simple.simpleTokenPrice({
-    id: "some example string",
-    contractAddresses: "some example string",
-    vsCurrencies: "some example string",
+    id: "ethereum",
+    contractAddresses: "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    vsCurrencies: "usd",
   });
   // TODO: Handle 'response' of type Record<string, SimplePrice>
 } catch (err) {
@@ -5581,11 +5545,13 @@ try {
 <dd>
 
 ```ts
-const result = await client.simple.simpleTokenPrice({
-  id: "some example string",
-  contractAddresses: "some example string",
-  vsCurrencies: "some example string",
-}).asApiResult();
+const result = await client.simple
+  .simpleTokenPrice({
+    id: "ethereum",
+    contractAddresses: "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    vsCurrencies: "usd",
+  })
+  .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type Record<string, SimplePrice>

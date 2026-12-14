@@ -8,7 +8,7 @@ Accessor: `client.simple` · Source: `src/resources/simple.ts` · 3 operations �
 
 ### simplePrice
 
-- **Signature**: `simplePrice(request: Simple.SimplePriceRequest, options?: RequestOptions): ApiPromise<Record<string, SimplePrice>, ApiError>`
+- **Signature**: `simplePrice(request?: Simple.SimplePriceRequest, options?: RequestOptions): ApiPromise<Record<string, SimplePrice>, ApiError>`
 - **Wire**: `GET /simple/price`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
@@ -47,7 +47,7 @@ Accessor: `client.simple` · Source: `src/resources/simple.ts` · 3 operations �
 
 ### simpleTokenPrice
 
-- **Signature**: `simpleTokenPrice(request: Simple.SimpleTokenPriceRequest, options?: RequestOptions): ApiPromise<Record<string, SimplePrice>, ApiError>`
+- **Signature**: `simpleTokenPrice(request?: Simple.SimpleTokenPriceRequest, options?: RequestOptions): ApiPromise<Record<string, SimplePrice>, ApiError>`
 - **Wire**: `GET /simple/token_price/{id}`
 - **Auth**: any of `headerAuth`, `queryAuth` — the first one configured is sent
 - **Request body**: none — no `Content-Type` header is sent
